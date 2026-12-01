@@ -55,6 +55,8 @@
 
   - **Du, Y.**\*, & Yuan, Y. (2026). Epistemic dependence in AI-mediated learning within higher education: A framework for student judgement and responsibility. *Assessment & Evaluation in Higher Education*. [SSCI, IF = 6.9, [DOI](https://doi.org/10.1080/02602938.2026.2732250)]
 
+  - Li, J., He, H., Wang, C., Zou, B., & **Du, Y.**\* (2026). A sequential explanatory mixed-methods study on the short-term acceptance of a social robot for EFL speaking practice in a Chinese private primary school: Insights from the Computers Are Social Actors (CASA) paradigm. *International Review of Applied Linguistics in Language Teaching*. [SSCI, IF = 2.7, [DOI](https://doi.org/10.1515/iral-2026-0092)]
+
   - Tang, M., Jia, K., He, H., Wang, C., Zou, B., & **Du, Y.**\* (2026). Acceptance and engagement in artificial intelligence–supported reading among primary school learners of English as a foreign language. *International Journal of Applied Linguistics*. [SSCI, IF = 3.8, [DOI](https://doi.org/10.1111/ijal.70204)]
 
   - Tang, M., Lau, K. L.\*, & **Du, Y.** (2026). Effects and moderators of dialogic reading on children’s reading literacy: A three-level meta-analysis on studies from 2000 to 2025. *International Journal of Educational Research*. [SSCI, IF = 3.3, [DOI](https://doi.org/10.1016/j.ijer.2026.102963)]
