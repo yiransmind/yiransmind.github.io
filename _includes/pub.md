@@ -13,6 +13,8 @@
   <div class="publication-year-content" id="publications-2027-content" markdown="1">
 
   - **Du, Y.**\* (2027). Resting EEG as a condition-dependent ageing phenotype. *Neurobiology of Aging*. [SCI, IF = 4.0, [DOI](https://doi.org/10.1016/j.neurobiolaging.2026.10.003)]
+
+  - **Du, Y.**\* (2027). The time course of irony comprehension in the brain: A systematic review of EEG and ERP evidence. *Brain and Language*. [SCI, IF = 2.4, [DOI](https://doi.org/10.1016/j.bandl.2026.105879)]
   </div>
   </details>
 
