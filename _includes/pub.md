@@ -29,6 +29,8 @@
 
   - **Du, Y.**\* (2026). AI dependence as a longitudinal governance problem. *AI & Innovation*. [[DOI](https://doi.org/10.1002/aiv2.70018)]
 
+  - **Du, Y.**\* (2026). Autonomy, competence, interpersonal relatedness, and moral fulfilment in everyday AI use: A six-wave longitudinal study. *Cogent Psychology*. [ESCI, IF = 1.4, [DOI](https://doi.org/10.1080/23311908.2026.2771643)]
+
   - **Du, Y.**\* (2026). Generative AI and the development of responsible knowing in childhood. *Innovation and Education*. [[DOI](https://doi.org/10.1163/25248502-bja00024)]
 
   - **Du, Y.**\* (2026). Recursive diagnostic anchoring in conversational artificial intelligence: A two-process hypothesis of pseudo-corroboration in patient self-diagnosis. *Medical Hypotheses*. [SCI, IF = 1.0, [DOI](https://doi.org/10.1016/j.mehy.2026.112172)]
