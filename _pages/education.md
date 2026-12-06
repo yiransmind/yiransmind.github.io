@@ -7,7 +7,11 @@ permalink: /education/
 <style>
 .education-list { max-width: 820px; }
 .education-entry { padding: 0; }
-.education-entry + .education-entry { margin-top: 32px; }
+.education-entry + .education-entry {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--console-line);
+}
 .education-entry-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
 .research-page-content .education-entry h2 {
   margin: 0;
