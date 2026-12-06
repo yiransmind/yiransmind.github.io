@@ -52,7 +52,6 @@ html:not([data-theme="dark"]) .research-console {
 .console-identity {
   padding-bottom: 26px;
   text-align: center;
-  border-bottom: 1px solid var(--console-line);
 
   h1 {
     margin: 18px 0 8px;
@@ -120,8 +119,7 @@ html:not([data-theme="dark"]) .research-console {
   padding: 14px 4px;
   color: var(--console-muted);
   background: transparent;
-  border: solid var(--console-line);
-  border-width: 1px 0;
+  border: 0;
   cursor: pointer;
 
   &:hover,
@@ -159,7 +157,6 @@ html:not([data-theme="dark"]) .research-console {
 .console-connect {
   margin-top: auto;
   padding-top: 22px;
-  border-top: 1px solid var(--console-line);
   text-align: center;
 
   a {
@@ -604,7 +601,7 @@ html:not([data-theme="dark"]) .research-map-center {
   }
 }
 
-.publication-list { border-top: 1px solid var(--console-line); }
+.publication-row + .publication-row { border-top: 1px solid var(--console-line); }
 
 .publication-empty {
   margin: 0;
@@ -624,7 +621,6 @@ html:not([data-theme="dark"]) .research-map-center {
   min-height: 86px;
   padding: 16px 8px;
   color: var(--console-text);
-  border-bottom: 1px solid var(--console-line);
   text-decoration: none;
   transition: background 160ms ease, padding 160ms ease;
 
@@ -693,8 +689,7 @@ html:not([data-theme="dark"]) .research-map-center {
 
 .research-page-header {
   max-width: 900px;
-  padding-bottom: 38px;
-  border-bottom: 1px solid var(--console-line);
+  padding-bottom: 0;
 
   h1 {
     margin: 18px 0 14px;
@@ -745,18 +740,18 @@ html:not([data-theme="dark"]) .research-map-center {
     text-transform: uppercase;
   }
 
+  > h2:first-of-type { margin-top: 0; }
+
   ul {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--console-line);
   }
 
   li {
     position: relative;
     margin: 0;
     padding: 18px 12px 18px 30px;
-    border-bottom: 1px solid var(--console-line);
 
     &::before {
       position: absolute;
@@ -848,7 +843,8 @@ html:not([data-theme="dark"]) .research-map-center {
 
 .publication-theme-group {
   padding: 0;
-  border-bottom: 1px solid var(--console-line);
+
+  & + & { border-top: 1px solid var(--console-line); }
 
   &[hidden] { display: none; }
 }
@@ -878,10 +874,6 @@ html:not([data-theme="dark"]) .research-map-center {
     outline: 2px solid var(--console-accent);
     outline-offset: 3px;
   }
-}
-
-.publication-year[open] .publication-theme-heading {
-  border-bottom: 1px solid var(--console-line);
 }
 
 .publication-year-content {
@@ -944,7 +936,6 @@ html:not([data-theme="dark"]) .research-map-center {
   }
 
   .research-page-main { padding-top: 92px; }
-  .research-page-header { padding-bottom: 30px; }
   .research-page-content .service-journal-list { grid-template-columns: 1fr; }
 
   .console-intro h2 { font-size: clamp(2.35rem, 11vw, 3.6rem); }
