@@ -5,6 +5,11 @@ permalink: /academic-service/
 ---
 
 <style>
+.research-page-content > h2 ~ h2 {
+  margin-top: 21px;
+  padding-top: 21px;
+  border-top: 1px solid var(--console-line);
+}
 .research-page-content > ul > li {
   padding-block: 8px;
   color: var(--console-text);
