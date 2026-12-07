@@ -105,6 +105,11 @@ redirect_from:
       </div>
 
       <div class="publication-list">
+        <a class="publication-row" href="https://doi.org/10.1186/s40594-026-00667-2">
+          <i class="fas fa-file-lines" aria-hidden="true"></i>
+          <span class="publication-copy"><strong>Code similarity does not establish incompetence: Longitudinal evidence from generative AI-assisted programming</strong><small>International Journal of STEM Education · 2026</small></span>
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        </a>
         <a class="publication-row" href="https://doi.org/10.1007/s10648-026-10227-3">
           <i class="fas fa-file-lines" aria-hidden="true"></i>
           <span class="publication-copy"><strong>Technology-supported interventions and learners’ metacognition: A three-level meta-analysis</strong><small>Educational Psychology Review · 2026</small></span>
@@ -113,11 +118,6 @@ redirect_from:
         <a class="publication-row" href="https://doi.org/10.1080/02602938.2026.2732250">
           <i class="fas fa-file-lines" aria-hidden="true"></i>
           <span class="publication-copy"><strong>Epistemic dependence in AI-mediated learning within higher education: A framework for student judgement and responsibility</strong><small>Assessment &amp; Evaluation in Higher Education · 2026</small></span>
-          <i class="fas fa-chevron-right" aria-hidden="true"></i>
-        </a>
-        <a class="publication-row" href="https://doi.org/10.1186/s40594-026-00667-2">
-          <i class="fas fa-file-lines" aria-hidden="true"></i>
-          <span class="publication-copy"><strong>Code similarity does not establish incompetence: Longitudinal evidence from generative AI-assisted programming</strong><small>International Journal of STEM Education · 2026</small></span>
           <i class="fas fa-chevron-right" aria-hidden="true"></i>
         </a>
         <a class="publication-row" href="https://doi.org/10.1007/s00146-026-03294-1">
