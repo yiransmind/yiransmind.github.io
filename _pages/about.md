@@ -115,9 +115,9 @@ redirect_from:
           <span class="publication-copy"><strong>Epistemic dependence in AI-mediated learning within higher education: A framework for student judgement and responsibility</strong><small>Assessment &amp; Evaluation in Higher Education · 2026</small></span>
           <i class="fas fa-chevron-right" aria-hidden="true"></i>
         </a>
-        <a class="publication-row" href="https://doi.org/10.1002/jcal.70174">
+        <a class="publication-row" href="https://doi.org/10.1186/s40594-026-00667-2">
           <i class="fas fa-file-lines" aria-hidden="true"></i>
-          <span class="publication-copy"><strong>Are teachers addicted to AI? Analysing factors influencing dependence on generative AI through the I-PACE Model</strong><small>Journal of Computer Assisted Learning · 2026</small></span>
+          <span class="publication-copy"><strong>Code similarity does not establish incompetence: Longitudinal evidence from generative AI-assisted programming</strong><small>International Journal of STEM Education · 2026</small></span>
           <i class="fas fa-chevron-right" aria-hidden="true"></i>
         </a>
         <a class="publication-row" href="https://doi.org/10.1007/s00146-026-03294-1">
