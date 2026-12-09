@@ -19,6 +19,11 @@
   --console-muted: #91a7b8;
   --console-accent: #2dd6df;
   --console-accent-soft: rgba(45, 214, 223, 0.12);
+  --console-sidebar-size: clamp(218px, 21.4vw, 274px);
+  --console-gutter: clamp(20px, 4vw, 72px);
+  --console-content-width: 980px;
+  display: grid;
+  grid-template-columns: var(--console-sidebar-size) minmax(0, 1fr);
   min-height: 100vh;
   background: var(--console-bg);
   color: var(--console-text);
@@ -37,16 +42,12 @@ html:not([data-theme="dark"]) .research-console {
 }
 
 .console-sidebar {
-  position: fixed;
-  inset: 0 auto 0 0;
-  width: 274px;
   display: flex;
   flex-direction: column;
-  padding: 42px 30px 24px;
-  overflow-y: auto;
+  min-inline-size: 0;
+  padding: 42px clamp(20px, 2.35vw, 30px) 24px;
   background: var(--console-bg-deep);
-  border-right: 1px solid var(--console-line);
-  z-index: 30;
+  border-inline-end: 1px solid var(--console-line);
 }
 
 .console-identity {
@@ -75,8 +76,8 @@ html:not([data-theme="dark"]) .research-console {
 }
 
 .console-avatar {
-  width: 142px;
-  height: 142px;
+  width: clamp(112px, 11.1vw, 142px);
+  height: clamp(112px, 11.1vw, 142px);
   object-fit: cover;
   border-radius: 50%;
   border: 1px solid rgba(45, 214, 223, 0.42);
@@ -107,7 +108,7 @@ html:not([data-theme="dark"]) .research-console {
       transform: translateX(2px);
     }
 
-    i { width: 18px; text-align: center; }
+    i { flex: 0 0 18px; text-align: center; }
   }
 }
 
@@ -183,9 +184,9 @@ html:not([data-theme="dark"]) .research-console {
 }
 
 .console-main {
-  margin-left: 274px;
-  min-height: 100vh;
-  padding: 46px clamp(28px, 4vw, 72px) 34px;
+  min-inline-size: 0;
+  padding: 46px var(--console-gutter) 34px;
+  overflow-wrap: anywhere;
 }
 
 .console-hero {
@@ -417,9 +418,10 @@ html:not([data-theme="dark"]) .research-map-center {
 
 .console-section-heading {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 20px;
+  gap: 6px 16px;
 
   .console-eyebrow i { margin-left: 6px; font-size: 0.36rem; vertical-align: middle; }
 
@@ -641,13 +643,11 @@ html:not([data-theme="dark"]) .research-map-center {
 
   strong {
     display: block;
-    overflow: hidden;
     color: var(--console-text);
     font-size: 0.94rem;
     font-weight: 500;
     line-height: 1.4;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
 
   small {
@@ -711,8 +711,8 @@ html:not([data-theme="dark"]) .research-map-center {
 }
 
 .research-page-content {
-  max-width: 980px;
-  padding-top: 34px;
+  max-inline-size: var(--console-content-width);
+  padding-top: clamp(24px, 3vw, 34px);
   color: var(--console-muted);
   font-size: 0.95rem;
   line-height: 1.75;
@@ -907,12 +907,15 @@ html:not([data-theme="dark"]) .research-map-center {
 }
 
 @media screen and (max-width: 800px) {
+  .research-console {
+    display: flex;
+    flex-direction: column;
+  }
+
   .console-mobile-toggle {
-    position: fixed;
-    top: 14px;
-    left: 14px;
-    z-index: 50;
+    align-self: flex-start;
     display: inline-flex;
+    margin: 14px var(--console-gutter) 0;
     align-items: center;
     gap: 8px;
     padding: 10px 13px;
@@ -923,19 +926,21 @@ html:not([data-theme="dark"]) .research-map-center {
   }
 
   .console-sidebar {
-    width: min(310px, 88vw);
-    transform: translateX(-102%);
-    transition: transform 220ms ease;
+    display: none;
+    margin-top: 14px;
+    padding: 22px var(--console-gutter) 20px;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--console-line);
 
-    &.is-open { transform: translateX(0); }
+    &.is-open { display: flex; }
   }
 
   .console-main {
-    margin-left: 0;
-    padding: 82px 20px 30px;
+    flex: 1;
+    padding-block: clamp(26px, 8vw, 44px) 30px;
   }
 
-  .research-page-main { padding-top: 92px; }
+  .research-page-main { padding-top: clamp(34px, 9vw, 44px); }
   .research-page-content .service-journal-list { grid-template-columns: 1fr; }
 
   .console-intro h2 { font-size: clamp(2.35rem, 11vw, 3.6rem); }
@@ -955,7 +960,7 @@ html:not([data-theme="dark"]) .research-map-center {
   .profile-timeline li { grid-template-columns: 1fr; gap: 6px; }
   .publication-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
   .publication-filters button { flex: 0 0 auto; }
-  .publication-copy strong { white-space: normal; }
+  .console-section-heading .console-eyebrow i { display: none; }
   .archive-theme-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; }
   .archive-theme-filters button { flex: 0 0 auto; }
   .publication-year-title { font-size: 1.65rem; }

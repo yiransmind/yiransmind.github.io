@@ -13,7 +13,7 @@ redirect_from:
   .console-intro h2 {
     max-width: 780px;
     margin: 24px 0 20px;
-    font-size: clamp(3rem, 4.8vw, 4.75rem);
+    font-size: clamp(2.5rem, 4.8vw, 4.75rem);
   }
   .console-intro p:not(.console-kicker) {
     max-width: 820px;
@@ -32,9 +32,13 @@ redirect_from:
     font-size: 0.9rem;
   }
   .console-profile-links i { font-size: 0.75em; }
-  .console-publications { margin-top: 52px; }
+  .console-publications {
+    max-inline-size: var(--console-content-width);
+    margin-top: clamp(36px, 5vw, 52px);
+  }
   .console-publications .publication-row {
-    grid-template-columns: 24px minmax(0, 1fr) 16px;
+    grid-template-columns: 1.4em minmax(0, 1fr) 0.95em;
+    gap: clamp(10px, 1.5vw, 18px);
     min-height: 78px;
     padding-top: 13px;
     padding-bottom: 13px;
@@ -42,12 +46,6 @@ redirect_from:
   @media screen and (max-width: 600px) {
     .console-intro h2 {
       font-size: min(9.7vw, 2.5rem);
-    }
-  }
-  @media screen and (min-width: 1200px) {
-    .console-main {
-      padding-left: 76px;
-      padding-right: 32px;
     }
   }
 </style>
