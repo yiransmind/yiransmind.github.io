@@ -28,6 +28,8 @@
 
   - **Du, Y.**\* (2026). Code similarity does not establish incompetence: Longitudinal evidence from generative AI-assisted programming. *International Journal of STEM Education*. [SCI, IF = 10.7, [DOI](https://doi.org/10.1186/s40594-026-00667-2), [PDF](/files/publications/code-similarity.pdf)]
 
+  - **Du, Y.**\* (2026). Do shared ambitions matter? Parent–child occupational expectations and primary-school achievement in Southeast Asia. *Asia Pacific Education Review*. [SSCI, IF = 2.2, [DOI](https://doi.org/10.1007/s12564-026-10175-1), [PDF](/files/publications/shared-ambitions.pdf)]
+
   - **Du, Y.**\* (2026). Generative AI and the development of responsible knowing in childhood. *Innovation and Education*. [[DOI](https://doi.org/10.1163/25248502-bja00024)]
 
   - **Du, Y.**\* (2026). Recursive diagnostic anchoring in conversational artificial intelligence: A two-process hypothesis of pseudo-corroboration in patient self-diagnosis. *Medical Hypotheses*. [SCI, IF = 1.0, [DOI](https://doi.org/10.1016/j.mehy.2026.112172), [PDF](/files/publications/recursive-diagnostic-anchoring.pdf)]
