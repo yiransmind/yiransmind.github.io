@@ -11,7 +11,6 @@ permalink: /contact/
 .contact-details .contact-preference { margin-top: 0.45rem; }
 .contact-section { margin-top: 1.65rem; }
 .contact-details .contact-section h2 { margin: 0 0 0.45rem; }
-.contact-details .contact-subject { margin-top: 0.45rem; font-size: 0.85rem; }
 .contact-section + .contact-section {
   margin-top: 1.35rem;
   padding-top: 1.2rem;
@@ -21,16 +20,20 @@ permalink: /contact/
 
 <div class="contact-details">
   <p class="contact-email"><strong>Email:</strong> <a href="mailto:yd392@cam.ac.uk">yd392@cam.ac.uk</a></p>
-  <p class="contact-preference">Please write in English and use your institutional email address if available.</p>
+  <p class="contact-preference">I’m happy to hear from anyone interested in my research. Please write in English and use your institutional email address if you have one.</p>
 
   <section class="contact-section" aria-labelledby="research-enquiries">
     <h2 id="research-enquiries">Research enquiries</h2>
-    <p>Use a clear subject line, briefly introduce yourself, and tell me what you’d like to discuss.</p>
-    <p class="contact-subject">Example subject: <em>Research enquiry – AI dependence</em></p>
+    <p>If you have a question about my work, please use a clear subject line, briefly introduce yourself, and let me know what you’d like to discuss.</p>
+  </section>
+
+  <section class="contact-section" aria-labelledby="collaboration">
+    <h2 id="collaboration">Collaboration</h2>
+    <p>If you have a project in mind, I’d be glad to hear about it. A few lines about your idea, how we might work together, and any dates you’re working towards would be helpful.</p>
   </section>
 
   <section class="contact-section" aria-labelledby="paper-requests">
     <h2 id="paper-requests">Paper requests</h2>
-    <p>Check my <a href="/publications/">Publications page</a> for a PDF first. If no PDF is linked, include the paper’s title or DOI in your request. You can also request a copy via <a href="https://www.researchgate.net/profile/Yiran-Du-4">ResearchGate</a>.</p>
+    <p>You’ll find PDFs for most of my papers on my <a href="/publications/">Publications page</a>. If there’s no PDF link for the paper you’re looking for, feel free to email me with the title or DOI, or request a copy via <a href="https://www.researchgate.net/profile/Yiran-Du-4">ResearchGate</a>.</p>
   </section>
 </div>
