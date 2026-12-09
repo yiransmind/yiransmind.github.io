@@ -15,19 +15,30 @@ permalink: /education/
 .research-page-content .education-entry h2 {
   margin: 0;
   color: var(--console-accent);
-  font-size: 1.12rem;
-  line-height: 1.35;
+  font-size: clamp(1.12rem, calc(1.06rem + 0.18vw), 1.2rem);
+  font-weight: 700;
+  line-height: 1.28;
   letter-spacing: normal;
   text-transform: none;
 }
 .education-entry p { margin: 0; }
-.education-entry .education-dates { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.education-entry .education-degree { margin-top: 8px; color: var(--console-text); }
+.education-entry .education-dates {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.education-entry .education-degree {
+  margin-top: 8px;
+  color: var(--console-text);
+  font-size: 1.03rem;
+  line-height: 1.48;
+}
 .education-entry .education-location,
 .education-entry .education-supervisor,
 .education-entry .education-dates {
   color: var(--console-muted);
-  font-size: var(--console-meta-size);
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 @media (max-width: 600px) {
   .education-entry-header { display: grid; }
