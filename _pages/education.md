@@ -5,7 +5,11 @@ permalink: /education/
 ---
 
 <style>
-.education-list { container-type: inline-size; }
+.education-list {
+  --education-university: #8fc6f0;
+  container-type: inline-size;
+}
+html:not([data-theme="dark"]) .education-list { --education-university: #205d8a; }
 .education-entry {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
@@ -13,11 +17,15 @@ permalink: /education/
   align-items: baseline;
   gap: 0.12rem clamp(1rem, 3vw, 2rem);
 }
-.education-entry + .education-entry { margin-top: clamp(1.2rem, 2vw, 1.7rem); }
+.education-entry + .education-entry {
+  margin-top: clamp(0.6rem, 1.2vw, 0.85rem);
+  padding-top: clamp(0.6rem, 1.2vw, 0.85rem);
+  border-top: 1px solid var(--console-line);
+}
 .research-page-content .education-entry h2 {
   grid-area: university;
   margin: 0;
-  color: var(--console-text);
+  color: var(--education-university);
   font-size: 1.12rem;
   font-weight: 700;
   line-height: 1.35;
@@ -31,7 +39,7 @@ permalink: /education/
 .education-entry p { margin: 0; line-height: 1.45; }
 .education-entry .education-dates {
   grid-area: dates;
-  color: var(--console-accent);
+  color: var(--console-text);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
