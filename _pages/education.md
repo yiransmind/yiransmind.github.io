@@ -14,7 +14,7 @@ permalink: /education/
 .education-entry-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
 .research-page-content .education-entry h2 {
   margin: 0;
-  color: var(--console-text);
+  color: var(--console-accent);
   font-size: 1.12rem;
   line-height: 1.35;
   letter-spacing: normal;
