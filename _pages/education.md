@@ -5,7 +5,6 @@ permalink: /education/
 ---
 
 <style>
-.education-list { max-width: 820px; }
 .education-entry { padding: 0; }
 .education-entry + .education-entry {
   margin-top: 16px;
