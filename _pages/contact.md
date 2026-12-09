@@ -5,7 +5,7 @@ permalink: /contact/
 ---
 
 <style>
-.contact-details p { max-inline-size: 37rem; margin: 0; }
+.contact-details p { margin: 0; }
 .contact-details .contact-email { font-size: 1.15rem; }
 .contact-details .contact-preference { margin-top: 0.45rem; }
 .contact-section { margin-top: 1.65rem; }

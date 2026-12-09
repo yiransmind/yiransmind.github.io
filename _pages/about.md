@@ -9,15 +9,12 @@ redirect_from:
 
 <style>
   .console-hero { grid-template-columns: minmax(0, 1fr); }
-  .console-intro { max-width: 1060px; }
+  .console-intro { max-inline-size: var(--console-content-width); }
   .console-intro h2 {
-    max-width: 780px;
+    max-width: none;
     margin: 24px 0 20px;
+    text-wrap: balance;
     font-size: clamp(2.5rem, 4.8vw, 4.75rem);
-  }
-  .console-intro p:not(.console-kicker) {
-    max-width: 820px;
-    line-height: 1.65;
   }
   .console-profile-links {
     display: flex;
@@ -29,6 +26,7 @@ redirect_from:
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    color: var(--console-accent);
     font-size: 0.9rem;
   }
   .console-profile-links i { font-size: 0.75em; }

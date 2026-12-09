@@ -23,7 +23,12 @@ permalink: /education/
 .education-entry p { margin: 0; }
 .education-entry .education-dates { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .education-entry .education-degree { margin-top: 8px; color: var(--console-text); }
-.education-entry .education-location, .education-entry .education-supervisor, .education-entry .education-dates { font-size: 0.88rem; }
+.education-entry .education-location,
+.education-entry .education-supervisor,
+.education-entry .education-dates {
+  color: var(--console-muted);
+  font-size: var(--console-meta-size);
+}
 @media (max-width: 600px) {
   .education-entry-header { display: grid; }
 }

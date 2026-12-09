@@ -12,10 +12,9 @@ permalink: /academic-service/
 }
 .research-page-content > ul > li {
   padding-block: 8px;
-  color: var(--console-text);
 }
 .research-page-content > ul > li::before {
-  top: calc(8px + 0.875em - 2.5px);
+  top: calc(8px + 0.85em - 2.5px);
 }
 </style>
 
