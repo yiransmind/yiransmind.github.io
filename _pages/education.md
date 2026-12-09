@@ -5,91 +5,78 @@ permalink: /education/
 ---
 
 <style>
-.education-list {
-  --education-university: #8fc6f0;
-  container-type: inline-size;
-}
-html:not([data-theme="dark"]) .education-list { --education-university: #205d8a; }
-.education-entry {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content;
-  grid-template-areas: "university dates" "degree supervisor";
-  align-items: baseline;
-  gap: 0.12rem clamp(1rem, 3vw, 2rem);
-}
+.education-entry { padding: 0; }
 .education-entry + .education-entry {
-  margin-top: clamp(0.6rem, 1.2vw, 0.85rem);
-  padding-top: clamp(0.6rem, 1.2vw, 0.85rem);
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px solid var(--console-line);
 }
+.education-entry-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
 .research-page-content .education-entry h2 {
-  grid-area: university;
   margin: 0;
-  color: var(--education-university);
+  color: var(--console-text);
   font-size: 1.12rem;
-  font-weight: 700;
   line-height: 1.35;
   letter-spacing: normal;
   text-transform: none;
 }
-.education-entry .education-location {
-  color: var(--console-muted);
-  font-weight: 400;
-}
-.education-entry p { margin: 0; line-height: 1.45; }
+.education-entry p { margin: 0; }
+.education-entry .education-dates { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.education-entry .education-degree { margin-top: 8px; color: var(--console-text); }
+.education-entry .education-location,
+.education-entry .education-supervisor,
 .education-entry .education-dates {
-  grid-area: dates;
-  color: var(--console-text);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  text-align: end;
-}
-.education-entry .education-degree { grid-area: degree; }
-.education-entry .education-supervisor {
-  grid-area: supervisor;
   color: var(--console-muted);
-  text-align: end;
+  font-size: var(--console-meta-size);
 }
-@container (max-width: 37rem) {
-  .education-entry {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "university" "dates" "degree" "supervisor";
-  }
-  .education-entry h2 { text-wrap: balance; }
-  .education-entry .education-dates,
-  .education-entry .education-supervisor { text-align: start; }
+@media (max-width: 600px) {
+  .education-entry-header { display: grid; }
 }
 </style>
 
 <div class="education-list">
   <section class="education-entry">
-    <h2>University of Cambridge<span class="education-location">, Cambridge, UK</span></h2>
-    <p class="education-dates">2025 – 2028</p>
+    <div class="education-entry-header">
+      <h2>University of Cambridge</h2>
+      <p class="education-dates">2025 – 2028</p>
+    </div>
+    <p class="education-location">Cambridge, UK</p>
     <p class="education-degree">Doctor of Philosophy in Education</p>
     <p class="education-supervisor">Supervisor: Phung Dao, PhD</p>
   </section>
   <section class="education-entry">
-    <h2>University College London<span class="education-location">, London, UK</span></h2>
-    <p class="education-dates">2024 – 2025</p>
+    <div class="education-entry-header">
+      <h2>University College London</h2>
+      <p class="education-dates">2024 – 2025</p>
+    </div>
+    <p class="education-location">London, UK</p>
     <p class="education-degree">Master of Research in Cognitive Neuroscience</p>
     <p class="education-supervisor">Supervisor: Sarah White, PhD</p>
   </section>
   <section class="education-entry">
-    <h2>Harvard University<span class="education-location">, Cambridge, MA, US</span></h2>
-    <p class="education-dates">2023 – 2024</p>
+    <div class="education-entry-header">
+      <h2>Harvard University</h2>
+      <p class="education-dates">2023 – 2024</p>
+    </div>
+    <p class="education-location">Cambridge, MA, US</p>
     <p class="education-degree">Master of Education in Human Development &amp; Education</p>
     <p class="education-supervisor">Supervisor: Nadine Gaab, PhD</p>
   </section>
   <section class="education-entry">
-    <h2>University of Liverpool<span class="education-location">, Liverpool, UK</span></h2>
-    <p class="education-dates">2021 – 2023</p>
+    <div class="education-entry-header">
+      <h2>University of Liverpool</h2>
+      <p class="education-dates">2021 – 2023</p>
+    </div>
+    <p class="education-location">Liverpool, UK</p>
     <p class="education-degree">Bachelor of Arts in English &amp; Business Studies</p>
     <p class="education-supervisor">Supervisor: Ursula Kania, PhD</p>
   </section>
   <section class="education-entry">
-    <h2>Xi’an Jiaotong-Liverpool University<span class="education-location">, Suzhou, CN</span></h2>
-    <p class="education-dates">2019 – 2021</p>
+    <div class="education-entry-header">
+      <h2>Xi’an Jiaotong-Liverpool University</h2>
+      <p class="education-dates">2019 – 2021</p>
+    </div>
+    <p class="education-location">Suzhou, CN</p>
     <p class="education-degree">Bachelor of Arts in English &amp; International Business</p>
     <p class="education-supervisor">Supervisor: Bin Zou, PhD</p>
   </section>
