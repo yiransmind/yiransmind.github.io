@@ -1,0 +1,115 @@
+Attribution for the unmodified publications distributed in this folder.
+The original publications retain their authorship and rights notices. The DOI link points to the publisher’s citation and rights information.
+
+resting-eeg-ageing.pdf
+Source: https://doi.org/10.1016/j.neurobiolaging.2026.10.003
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+irony-eeg-erp-review.pdf
+Source: https://doi.org/10.1016/j.bandl.2026.105879
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+teachers-pedagogical-ai-overreliance.pdf
+Source: https://doi.org/10.1080/15391523.2026.2700717
+CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+everyday-ai-use.pdf
+Source: https://doi.org/10.1080/23311908.2026.2771643
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+code-similarity.pdf
+Source: https://doi.org/10.1186/s40594-026-00667-2
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+recursive-diagnostic-anchoring.pdf
+Source: https://doi.org/10.1016/j.mehy.2026.112172
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+synthetic-corroboration.pdf
+Source: https://doi.org/10.1080/29974100.2026.2750743
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+assistive-technology-continuity.pdf
+Source: https://doi.org/10.1080/17483107.2026.2756109
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+digital-trace-inference.pdf
+Source: https://doi.org/10.1016/j.rmal.2026.100385
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+willingness-and-involvement-ratings.pdf
+Source: https://doi.org/10.1016/j.acorp.2026.100253
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+emojis-irony-comprehension.pdf
+Source: https://doi.org/10.1016/j.tele.2026.102390
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+linguistic-assistance-and-judgement.pdf
+Source: https://doi.org/10.1515/eduling-2026-0009
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+ai-idle-discontinuance.pdf
+Source: https://doi.org/10.1080/2331186X.2026.2718569
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+teacher-ai-dependence.pdf
+Source: https://doi.org/10.1002/jcal.70174
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+epistemic-dependence.pdf
+Source: https://doi.org/10.1007/s00146-026-03294-1
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+epistemic-dependence-higher-education.pdf
+Source: https://doi.org/10.1080/02602938.2026.2732250
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+social-robot-efl-speaking.pdf
+Source: https://doi.org/10.1515/iral-2026-0092
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+ai-supported-reading.pdf
+Source: https://doi.org/10.1111/ijal.70204
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+dialogic-reading-meta-analysis.pdf
+Source: https://doi.org/10.1016/j.ijer.2026.102963
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+efl-teachers-chatgpt-responses.pdf
+Source: https://doi.org/10.1057/s41599-026-07360-3
+CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+eap-teachers-shanghai.pdf
+Source: https://doi.org/10.3828/ijeap.2026.2
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+ai-speaking-practice-continuance.pdf
+Source: https://doi.org/10.1007/s40299-026-01134-w
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+chatbot-acceptance-language-learning.pdf
+Source: https://doi.org/10.1080/17501229.2025.2555515
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+personalising-ai-speaking-tools.pdf
+Source: https://doi.org/10.3389/fpsyt.2024.1464575
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+scale-adaptation.pdf
+Source: https://doi.org/10.54475/jlt.2024.017
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+cross-cultural-sarcasm.pdf
+Source: https://doi.org/10.3389/fpsyg.2024.1349002
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+children-question-errors.pdf
+Source: https://doi.org/10.54475/jlt.2023.007
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+© 2023 Journal of Language Teaching
+
+speech-evaluation-feedback.pdf
+Source: https://doi.org/10.1177/21582440231193818
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
