@@ -937,8 +937,14 @@ html:not([data-theme="dark"]) .research-map-center {
     border-inline-end: 0;
     border-block-end: 1px solid var(--console-line);
 
-    &.is-open { display: flex; }
+    &.is-open {
+      display: flex;
+      flex: 1;
+    }
   }
+
+  .console-sidebar .console-focus,
+  .console-sidebar.is-open ~ .console-main { display: none; }
 
   .console-main {
     flex: 1;
