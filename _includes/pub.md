@@ -27,7 +27,7 @@
 
   - Cui, K., Li, J., He, H., Wang, C., Zou, B., & **Du, Y.**\* (2026). Exploring psychological pathways to pedagogical AI overreliance among Chinese teachers through cognitive–affective–conative framework. *Journal of Research on Technology in Education*. [SSCI, IF = 3.5, [DOI](https://doi.org/10.1080/15391523.2026.2700717), [PDF](/files/publications/teachers-pedagogical-ai-overreliance.pdf)]
 
-  - **Du, Y.**\* (2026). AI dependence as a longitudinal governance problem. *AI & Innovation*. [[DOI (open access)](https://doi.org/10.1002/aiv2.70018)]
+  - **Du, Y.**\* (2026). AI dependence as a longitudinal governance problem. *AI & Innovation*. [[DOI](https://doi.org/10.1002/aiv2.70018), [PDF](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/aiv2.70018)]
 
   - **Du, Y.**\* (2026). Autonomy, competence, interpersonal relatedness, and moral fulfilment in everyday AI use: A six-wave longitudinal study. *Cogent Psychology*. [ESCI, IF = 1.4, [DOI](https://doi.org/10.1080/23311908.2026.2771643), [PDF](/files/publications/everyday-ai-use.pdf)]
 
@@ -51,7 +51,7 @@
 
   - **Du, Y.**\* (2026). When linguistic assistance becomes authoritative judgement: A multilevel framework for generative AI in higher-education language practices. *Educational Linguistics*. [[DOI](https://doi.org/10.1515/eduling-2026-0009), [PDF](/files/publications/linguistic-assistance-and-judgement.pdf)]
 
-  - **Du, Y.**\*, Chen, Q., & He, H. (2026). Psychological mechanisms of generative AI discontinuance intention among Chinese K–12 teachers. *Advances in Human-Computer Interaction*. [ESCI, IF = 2.4, [DOI (open access)](https://doi.org/10.1155/ahci/8302982)]
+  - **Du, Y.**\*, Chen, Q., & He, H. (2026). Psychological mechanisms of generative AI discontinuance intention among Chinese K–12 teachers. *Advances in Human-Computer Interaction*. [ESCI, IF = 2.4, [DOI](https://doi.org/10.1155/ahci/8302982), [PDF](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1155/ahci/8302982)]
 
   - **Du, Y.**\*, Fan, L., & He, H. (2026). Examining discontinuance of AI-mediated informal digital learning of English (AI-IDLE) among university students. *Cogent Education*. [ESCI, IF = 2.7, [DOI](https://doi.org/10.1080/2331186X.2026.2718569), [PDF](/files/publications/ai-idle-discontinuance.pdf)]
 
@@ -71,7 +71,7 @@
 
   - Wang, C., Zou, B.\*, Zhang, W.\*, **Du, Y.**, & Hu, W. (2026). Understanding EFL teachers’ affective and cognitive responses to ChatGPT in higher education. *Humanities and Social Sciences Communications*. [SSCI, IF = 4.8, [DOI](https://doi.org/10.1057/s41599-026-07360-3), [PDF](/files/publications/efl-teachers-chatgpt-responses.pdf)]
 
-  - Yuan, Y., & **Du, Y.**\* (2026). Technology-supported interventions and learners’ metacognition: A three-level meta-analysis. *Educational Psychology Review*. [SSCI, IF = 11.9, [DOI (open access)](https://doi.org/10.1007/s10648-026-10227-3)]
+  - Yuan, Y., & **Du, Y.**\* (2026). Technology-supported interventions and learners’ metacognition: A three-level meta-analysis. *Educational Psychology Review*. [SSCI, IF = 11.9, [DOI](https://doi.org/10.1007/s10648-026-10227-3), [PDF](https://link.springer.com/content/pdf/10.1007/s10648-026-10227-3.pdf)]
 
   - Zhang, W., Zou, B.\*, & **Du, Y.** (2026). Teachers’ perceptions of the current practices and challenges in English for academic purposes: A survey study at universities in Shanghai, China. *International Journal of English for Academic Purposes*. [[DOI](https://doi.org/10.3828/ijeap.2026.2), [PDF](/files/publications/eap-teachers-shanghai.pdf)]
 
