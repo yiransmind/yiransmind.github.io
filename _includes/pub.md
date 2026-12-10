@@ -48,7 +48,7 @@
 
   - **Du, Y.**\* (2026). When linguistic assistance becomes authoritative judgement: A multilevel framework for generative AI in higher-education language practices. *Educational Linguistics*. [[DOI](https://doi.org/10.1515/eduling-2026-0009), [PDF](/files/publications/linguistic-assistance-and-judgement.pdf)]
 
-  - **Du, Y.**\*, Chen, Q., & He, H. (2026). Psychological mechanisms of generative AI discontinuance intention among Chinese K–12 teachers. *Advances in Human-Computer Interaction*. [ESCI, IF = 2.4, [DOI](https://doi.org/10.1155/ahci/8302982), [PDF](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1155/ahci/8302982)]
+  - **Du, Y.**\*, Chen, Q., & He, H. (2026). Psychological mechanisms of generative AI discontinuance intention among Chinese K–12 teachers. *Advances in Human-Computer Interaction*. [ESCI, IF = 2.4, [DOI](https://doi.org/10.1155/ahci/8302982), [PDF](/files/publications/generative-ai-discontinuance-teachers.pdf)]
 
   - **Du, Y.**\*, Fan, L., & He, H. (2026). Examining discontinuance of AI-mediated informal digital learning of English (AI-IDLE) among university students. *Cogent Education*. [ESCI, IF = 2.7, [DOI](https://doi.org/10.1080/2331186X.2026.2718569), [PDF](/files/publications/ai-idle-discontinuance.pdf)]
 
