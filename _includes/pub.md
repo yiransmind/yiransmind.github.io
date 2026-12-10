@@ -30,7 +30,7 @@
 
   - **Du, Y.**\* (2026). Do shared ambitions matter? Parent–child occupational expectations and primary-school achievement in Southeast Asia. *Asia Pacific Education Review*. [SSCI, IF = 2.2, [DOI](https://doi.org/10.1007/s12564-026-10175-1), [PDF](/files/publications/shared-ambitions.pdf)]
 
-  - **Du, Y.**\* (2026). Generative AI and the development of responsible knowing in childhood. *Innovation and Education*. [[DOI](https://doi.org/10.1163/25248502-bja00024)]
+  - **Du, Y.**\* (2026). Generative AI and the development of responsible knowing in childhood. *Innovation and Education*. [[DOI](https://doi.org/10.1163/25248502-bja00024), [PDF](/files/publications/responsible-knowing-childhood.pdf)]
 
   - **Du, Y.**\* (2026). Recursive diagnostic anchoring in conversational artificial intelligence: A two-process hypothesis of pseudo-corroboration in patient self-diagnosis. *Medical Hypotheses*. [SCI, IF = 1.0, [DOI](https://doi.org/10.1016/j.mehy.2026.112172), [PDF](/files/publications/recursive-diagnostic-anchoring.pdf)]
 
@@ -40,7 +40,7 @@
 
   - **Du, Y.**\* (2026). The digital trace inference framework: Aligning behavioural evidence with claims in applied linguistics. *Research Methods in Applied Linguistics*. [ESCI, IF = 5.5, [DOI](https://doi.org/10.1016/j.rmal.2026.100385), [PDF](/files/publications/digital-trace-inference.pdf)]
 
-  - **Du, Y.**\* (2026). The right not to be inferred: An inferential governance framework for biometric judgement in educational extended reality. *Journal of Science of Learning and Innovations*. [[DOI](https://doi.org/10.1163/29497736-bja00021)]
+  - **Du, Y.**\* (2026). The right not to be inferred: An inferential governance framework for biometric judgement in educational extended reality. *Journal of Science of Learning and Innovations*. [[DOI](https://doi.org/10.1163/29497736-bja00021), [PDF](/files/publications/right-not-to-be-inferred.pdf)]
 
   - **Du, Y.**\* (2026). What do willingness and involvement ratings actually measure? Evidence from L2 speech and writing assessment. *Applied Corpus Linguistics*. [ESCI, IF = 4.4, [DOI](https://doi.org/10.1016/j.acorp.2026.100253), [PDF](/files/publications/willingness-and-involvement-ratings.pdf)]
 
