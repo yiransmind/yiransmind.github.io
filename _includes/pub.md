@@ -22,7 +22,7 @@
 
   - Cui, K., Li, J., He, H., Wang, C., Zou, B., & **Du, Y.**\* (2026). Exploring psychological pathways to pedagogical AI overreliance among Chinese teachers through cognitive–affective–conative framework. *Journal of Research on Technology in Education*. [SSCI, IF = 3.5, [DOI](https://doi.org/10.1080/15391523.2026.2700717), [PDF](/files/publications/teachers-pedagogical-ai-overreliance.pdf)]
 
-  - **Du, Y.**\* (2026). AI dependence as a longitudinal governance problem. *AI & Innovation*. [[DOI](https://doi.org/10.1002/aiv2.70018), [PDF](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/aiv2.70018)]
+  - **Du, Y.**\* (2026). AI dependence as a longitudinal governance problem. *AI & Innovation*. [[DOI](https://doi.org/10.1002/aiv2.70018), [PDF](/files/publications/ai-dependence-governance.pdf)]
 
   - **Du, Y.**\* (2026). Autonomy, competence, interpersonal relatedness, and moral fulfilment in everyday AI use: A six-wave longitudinal study. *Cogent Psychology*. [ESCI, IF = 1.4, [DOI](https://doi.org/10.1080/23311908.2026.2771643), [PDF](/files/publications/everyday-ai-use.pdf)]
 
