@@ -101,27 +101,27 @@ redirect_from:
       </div>
 
       <div class="publication-list">
-        <a class="publication-row" href="https://doi.org/10.1186/s40594-026-00667-2">
+        <a class="publication-row" href="/files/publications/code-similarity.pdf">
           <i class="fas fa-file-lines" aria-hidden="true"></i>
           <span class="publication-copy"><strong>Code similarity does not establish incompetence: Longitudinal evidence from generative AI-assisted programming</strong><small>International Journal of STEM Education · 2026</small></span>
           <i class="fas fa-chevron-right" aria-hidden="true"></i>
         </a>
-        <a class="publication-row" href="https://doi.org/10.1007/s10648-026-10227-3">
+        <a class="publication-row" href="https://link.springer.com/content/pdf/10.1007/s10648-026-10227-3.pdf">
           <i class="fas fa-file-lines" aria-hidden="true"></i>
           <span class="publication-copy"><strong>Technology-supported interventions and learners’ metacognition: A three-level meta-analysis</strong><small>Educational Psychology Review · 2026</small></span>
           <i class="fas fa-chevron-right" aria-hidden="true"></i>
         </a>
-        <a class="publication-row" href="https://doi.org/10.1080/02602938.2026.2732250">
+        <a class="publication-row" href="/files/publications/epistemic-dependence-higher-education.pdf">
           <i class="fas fa-file-lines" aria-hidden="true"></i>
           <span class="publication-copy"><strong>Epistemic dependence in AI-mediated learning within higher education: A framework for student judgement and responsibility</strong><small>Assessment &amp; Evaluation in Higher Education · 2026</small></span>
           <i class="fas fa-chevron-right" aria-hidden="true"></i>
         </a>
-        <a class="publication-row" href="https://doi.org/10.1007/s00146-026-03294-1">
+        <a class="publication-row" href="/files/publications/epistemic-dependence.pdf">
           <i class="fas fa-file-lines" aria-hidden="true"></i>
           <span class="publication-copy"><strong>Epistemic dependence in AI-mediated learning</strong><small>AI &amp; Society · 2026</small></span>
           <i class="fas fa-chevron-right" aria-hidden="true"></i>
         </a>
-        <a class="publication-row" href="https://doi.org/10.1016/j.tele.2026.102390">
+        <a class="publication-row" href="/files/publications/emojis-irony-comprehension.pdf">
           <i class="fas fa-file-lines" aria-hidden="true"></i>
           <span class="publication-copy"><strong>Was this person being ironic? The role of emojis in irony comprehension and memory in computer-mediated communication: Insights from the UK and China</strong><small>Telematics and Informatics · 2026</small></span>
           <i class="fas fa-chevron-right" aria-hidden="true"></i>
