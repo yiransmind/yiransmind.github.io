@@ -108,11 +108,7 @@ redirect_from:
         </a>
         <a class="publication-row" href="/files/publications/metacognition-meta-analysis.pdf">
           <i class="fas fa-file-lines" aria-hidden="true"></i>
-          <span class="publication-copy">
-            <strong>Technology-supported interventions and learners’ metacognition: A three-level meta-analysis</strong>
-            <small>Educational Psychology Review · 2026</small>
-            <span class="publication-context">[Across 33 studies, technology-supported interventions were linked to higher metacognition scores, measured mostly by self-report.]</span>
-          </span>
+          <span class="publication-copy"><strong>Technology-supported interventions and learners’ metacognition: A three-level meta-analysis</strong><small>Educational Psychology Review · 2026</small></span>
           <i class="fas fa-chevron-right" aria-hidden="true"></i>
         </a>
         <a class="publication-row" href="/files/publications/epistemic-dependence-higher-education.pdf">
