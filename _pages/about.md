@@ -106,7 +106,7 @@ redirect_from:
           <span class="publication-copy"><strong>Code similarity does not establish incompetence: Longitudinal evidence from generative AI-assisted programming</strong><small>International Journal of STEM Education · 2026</small></span>
           <i class="fas fa-chevron-right" aria-hidden="true"></i>
         </a>
-        <a class="publication-row" href="https://link.springer.com/content/pdf/10.1007/s10648-026-10227-3.pdf">
+        <a class="publication-row" href="/files/publications/metacognition-meta-analysis.pdf">
           <i class="fas fa-file-lines" aria-hidden="true"></i>
           <span class="publication-copy"><strong>Technology-supported interventions and learners’ metacognition: A three-level meta-analysis</strong><small>Educational Psychology Review · 2026</small></span>
           <i class="fas fa-chevron-right" aria-hidden="true"></i>

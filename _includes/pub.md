@@ -68,7 +68,7 @@
 
   - Wang, C., Zou, B.\*, Zhang, W.\*, **Du, Y.**, & Hu, W. (2026). Understanding EFL teachers’ affective and cognitive responses to ChatGPT in higher education. *Humanities and Social Sciences Communications*. [SSCI, IF = 4.8, [DOI](https://doi.org/10.1057/s41599-026-07360-3), [PDF](/files/publications/efl-teachers-chatgpt-responses.pdf)]
 
-  - Yuan, Y., & **Du, Y.**\* (2026). Technology-supported interventions and learners’ metacognition: A three-level meta-analysis. *Educational Psychology Review*. [SSCI, IF = 11.9, [DOI](https://doi.org/10.1007/s10648-026-10227-3), [PDF](https://link.springer.com/content/pdf/10.1007/s10648-026-10227-3.pdf)]
+  - Yuan, Y., & **Du, Y.**\* (2026). Technology-supported interventions and learners’ metacognition: A three-level meta-analysis. *Educational Psychology Review*. [SSCI, IF = 11.9, [DOI](https://doi.org/10.1007/s10648-026-10227-3), [PDF](/files/publications/metacognition-meta-analysis.pdf)]
 
   - Zhang, W., Zou, B.\*, & **Du, Y.** (2026). Teachers’ perceptions of the current practices and challenges in English for academic purposes: A survey study at universities in Shanghai, China. *International Journal of English for Academic Purposes*. [[DOI](https://doi.org/10.3828/ijeap.2026.2), [PDF](/files/publications/eap-teachers-shanghai.pdf)]
 
