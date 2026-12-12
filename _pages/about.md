@@ -41,6 +41,10 @@ redirect_from:
     padding-top: 13px;
     padding-bottom: 13px;
   }
+  @media screen and (width > 800px) {
+    .console-main { padding-block-start: 42px; }
+    .console-intro h2 { margin-block-start: 0; }
+  }
   @media screen and (max-width: 600px) {
     .console-intro h2 {
       font-size: min(9.7vw, 2.5rem);
