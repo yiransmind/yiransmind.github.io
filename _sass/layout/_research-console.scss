@@ -911,6 +911,12 @@ html:not([data-theme="dark"]) .research-map-center {
   .profile-grid--compact { grid-template-columns: 1fr; }
 }
 
+@media screen and (min-width: 801px) {
+  .console-sidebar { padding-top: var(--sidebar-heading-offset, 84px); }
+  .console-identity > a { display: block; }
+  .console-avatar { display: block; margin-inline: auto; }
+}
+
 @media screen and (max-width: 800px) {
   .research-console {
     display: flex;
