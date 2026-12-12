@@ -42,7 +42,7 @@ redirect_from:
     padding-bottom: 13px;
   }
   @media screen and (width > 800px) {
-    .research-console { --sidebar-heading-offset: 70px; }
+    .console-main { padding-top: 60px; }
   }
   @media screen and (max-width: 600px) {
     .console-intro h2 {
