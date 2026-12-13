@@ -66,6 +66,12 @@ redirect_from:
       <div class="console-intro">
         <h2 id="hero-title">Researching the future of learning with AI</h2>
         <p>Yiran Du is a PhD student at the University of Cambridge and holds a master’s degree from Harvard University. His research focuses on AI in education, AI dependence, human–AI interaction, and information systems. More recently, he has been working on AI-mediated epistemic dependence. His work appears in <em>Educational Psychology Review</em>, <em>International Journal of STEM Education</em>, and <em>Telematics and Informatics</em>, among others. He also serves as a reviewer for a wide range of journals.</p>
+
+        <nav class="academic-profile-links" aria-label="Academic profiles">
+          <a href="https://scholar.google.com/citations?user=k0KssJUAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar (opens in a new tab)">Google Scholar</a>
+          <a href="https://www.researchgate.net/profile/Yiran-Du-4" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate (opens in a new tab)">ResearchGate</a>
+          <a href="https://orcid.org/0000-0002-6576-0073" target="_blank" rel="noopener noreferrer" aria-label="ORCID (opens in a new tab)">ORCID</a>
+        </nav>
       </div>
 
     </section>
