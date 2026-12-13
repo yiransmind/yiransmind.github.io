@@ -16,20 +16,6 @@ redirect_from:
     text-wrap: balance;
     font-size: clamp(2.5rem, 4.8vw, 4.75rem);
   }
-  .console-profile-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 24px;
-    margin-top: 24px;
-  }
-  .console-profile-links a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--console-accent);
-    font-size: 0.9rem;
-  }
-  .console-profile-links i { font-size: 0.75em; }
   .console-publications {
     max-inline-size: var(--console-content-width);
     margin-top: clamp(36px, 5vw, 52px);
@@ -80,40 +66,6 @@ redirect_from:
       <div class="console-intro">
         <h2 id="hero-title">Researching the future of learning with AI</h2>
         <p>Yiran Du is a PhD student at the University of Cambridge and holds a master’s degree from Harvard University. His research focuses on AI in education, AI dependence, human–AI interaction, and information systems. More recently, he has been working on AI-mediated epistemic dependence. His work appears in <em>Educational Psychology Review</em>, <em>International Journal of STEM Education</em>, and <em>Telematics and Informatics</em>, among others. He also serves as a reviewer for a wide range of journals.</p>
-
-        <nav class="console-profile-links" aria-label="Academic profiles">
-
-          <a
-            href="https://scholar.google.com/citations?user=k0KssJUAAAAJ&hl=en"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Google Scholar (opens in a new tab)"
-          >
-            Google Scholar
-            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          </a>
-
-          <a
-            href="https://www.researchgate.net/profile/Yiran-Du-4"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="ResearchGate (opens in a new tab)"
-          >
-            ResearchGate
-            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          </a>
-
-          <a
-            href="https://orcid.org/0000-0002-6576-0073"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="ORCID (opens in a new tab)"
-          >
-            ORCID
-            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          </a>
-
-        </nav>
       </div>
 
     </section>
