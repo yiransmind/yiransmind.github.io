@@ -49,17 +49,6 @@ redirect_from:
       font-size: min(9.7vw, 2.5rem);
     }
   }
-  .console-intro .research-summary {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 0.45em;
-    margin: 8px 0 0;
-    color: var(--console-copy);
-    font-size: 0.9rem;
-    line-height: 1.5;
-  }
-  .research-summary strong { font-weight: 600; }
 </style>
 
 <div class="research-console">
@@ -104,10 +93,6 @@ redirect_from:
           </a>
 
         </nav>
-        <p class="research-summary">
-          <span><strong>1,425</strong> citations <span aria-hidden="true">·</span></span>
-          <span><strong>24</strong> SSCI/SCI articles (<strong>19</strong> as first or corresponding author)</span>
-        </p>
       </div>
 
     </section>
