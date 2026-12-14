@@ -137,16 +137,32 @@
     button.querySelector('span').textContent = chinese ? 'English' : '中文';
     button.setAttribute('aria-label', chinese ? 'Switch to English' : '切换至中文');
   }
+  function selectLanguage(chinese) {
+    apply(chinese);
+    try { localStorage.setItem(key, document.documentElement.lang); }
+    catch { /* Keep the current page usable in private browsing. */ }
+  }
   function restore() {
-    try { apply(localStorage.getItem(key) === 'zh-Hans'); }
-    catch { /* The button also works when storage is disabled. */ }
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (requested === 'zh' || requested === 'en') {
+      selectLanguage(requested === 'zh');
+      return;
+    }
+    let saved;
+    try { saved = localStorage.getItem(key); }
+    catch { return; }
+    apply(saved === 'zh-Hans');
   }
   restore();
   window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
   button.addEventListener('click', () => {
-    apply(document.documentElement.lang !== 'zh-Hans');
-    try { localStorage.setItem(key, document.documentElement.lang); }
-    catch { /* Keep the current page usable in private browsing. */ }
+    const chinese = document.documentElement.lang !== 'zh-Hans';
+    selectLanguage(chinese);
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', chinese ? 'zh' : 'en');
+      history.replaceState(history.state, '', url);
+    }
   });
   button.hidden = false;
 }());

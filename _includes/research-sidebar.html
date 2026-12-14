@@ -38,7 +38,7 @@
 <button class="console-language" type="button" lang="zh-Hans" aria-label="切换至中文" hidden>
   <i class="fas fa-globe" aria-hidden="true"></i><span>中文</span>
 </button>
-<script defer src="{{ '/assets/js/language.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/language.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
 <aside class="console-sidebar" id="console-sidebar" aria-label="Profile and navigation">
   <div class="console-identity">
