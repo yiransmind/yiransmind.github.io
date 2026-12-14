@@ -3,6 +3,43 @@
   <span>Menu</span>
 </button>
 
+<style>
+  .console-language:not([hidden]) {
+    position: absolute;
+    top: 14px;
+    right: var(--console-gutter);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 8px 13px;
+    border: 1px solid var(--console-line);
+    border-radius: 5px;
+    background: var(--console-panel);
+    color: var(--console-text);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .console-language i { color: var(--console-accent); }
+  .console-language:hover, .console-language:focus-visible {
+    border-color: var(--console-accent);
+    color: var(--console-accent);
+  }
+  html[lang="zh-Hans"] .console-intro h2 {
+    letter-spacing: normal;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  html[lang="zh-Hans"] .console-intro p,
+  html[lang="zh-Hans"] .contact-details p { line-height: 1.85; }
+</style>
+<button class="console-language" type="button" lang="zh-Hans" aria-label="切换至中文" hidden>
+  <i class="fas fa-globe" aria-hidden="true"></i><span>中文</span>
+</button>
+<script defer src="{{ '/assets/js/language.js' | relative_url }}"></script>
+
 <aside class="console-sidebar" id="console-sidebar" aria-label="Profile and navigation">
   <div class="console-identity">
     <a href="/" aria-label="Go to homepage"><img src="/images/image.jpg" alt="Portrait of Yiran Du" class="console-avatar"></a>
