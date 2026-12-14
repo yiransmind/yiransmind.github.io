@@ -57,7 +57,7 @@ redirect_from:
   <main class="console-main">
     <section class="console-hero" aria-labelledby="hero-title">
       <div class="console-intro">
-        <h2 id="hero-title">Researching the future of learning with AI</h2>
+        <h2 id="hero-title">Biography</h2>
         <p>Yiran Du is a PhD student at the University of Cambridge and holds a master’s degree from Harvard University. His research focuses on AI in education, human–AI interaction, information systems, and cognitive psychology. More recently, he has been working on AI-mediated epistemic dependence. His work appears in <em>Educational Psychology Review</em>, <em>International Journal of STEM Education</em>, and <em>Telematics and Informatics</em>, among others. He also serves as a reviewer for a wide range of journals.</p>
 
         <nav class="console-profile-links" aria-label="Academic profiles">

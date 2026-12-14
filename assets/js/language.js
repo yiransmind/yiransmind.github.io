@@ -10,7 +10,7 @@
     'Primary navigation': '主导航', 'Toggle light and dark theme': '切换浅色与深色主题',
     'Portrait of Yiran Du': '杜一冉的照片', 'Academic profiles': '学术主页',
     'PhD Student in Education': '教育学博士研究生', 'University of Cambridge': '剑桥大学',
-    'Researching the future of learning with AI': '人工智能将如何改变学习？',
+    'Biography': '个人简介',
     'Highlighted Publications': '代表作', 'View all publications': '查看全部论文',
     'Google Scholar': '谷歌学术', 'Year': '年份',
     'University College London': '伦敦大学学院', 'Harvard University': '哈佛大学',
