@@ -1,8 +1,7 @@
 
 <div class="publication-theme-groups">
-  <details class="publication-theme-group publication-year">
+  <details class="publication-theme-group publication-year" open>
   <summary class="publication-theme-heading" aria-controls="publications-2027-content">
-    <span class="console-eyebrow">Year</span>
     <span class="publication-year-title" id="publications-2027">2027</span>
   </summary>
   <div class="publication-year-content" id="publications-2027-content" markdown="1">
@@ -21,7 +20,6 @@
 
   <details class="publication-theme-group publication-year">
   <summary class="publication-theme-heading" aria-controls="publications-2026-content">
-    <span class="console-eyebrow">Year</span>
     <span class="publication-year-title" id="publications-2026">2026</span>
   </summary>
   <div class="publication-year-content" id="publications-2026-content" markdown="1">
@@ -166,7 +164,6 @@
 
   <details class="publication-theme-group publication-year">
   <summary class="publication-theme-heading" aria-controls="publications-2025-content">
-    <span class="console-eyebrow">Year</span>
     <span class="publication-year-title" id="publications-2025">2025</span>
   </summary>
   <div class="publication-year-content" id="publications-2025-content" markdown="1">
@@ -191,7 +188,6 @@
 
   <details class="publication-theme-group publication-year">
   <summary class="publication-theme-heading" aria-controls="publications-2024-content">
-    <span class="console-eyebrow">Year</span>
     <span class="publication-year-title" id="publications-2024">2024</span>
   </summary>
   <div class="publication-year-content" id="publications-2024-content" markdown="1">
@@ -226,7 +222,6 @@
 
   <details class="publication-theme-group publication-year">
   <summary class="publication-theme-heading" aria-controls="publications-2023-content">
-    <span class="console-eyebrow">Year</span>
     <span class="publication-year-title" id="publications-2023">2023</span>
   </summary>
   <div class="publication-year-content" id="publications-2023-content" markdown="1">

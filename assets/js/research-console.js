@@ -8,6 +8,14 @@
       menuButton.setAttribute('aria-expanded', String(isOpen));
     });
 
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && sidebar.classList.contains('is-open')) {
+        sidebar.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.focus();
+      }
+    });
+
     sidebar.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
         sidebar.classList.remove('is-open');
