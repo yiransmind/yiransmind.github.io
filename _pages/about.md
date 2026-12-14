@@ -49,27 +49,17 @@ redirect_from:
       font-size: min(9.7vw, 2.5rem);
     }
   }
-  .research-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-inline-size: var(--console-content-width);
-    margin: 32px 0 0;
-    padding: 18px 0;
-    border-block: 1px solid var(--console-line);
+  .console-intro .research-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 0.45em;
+    margin: 8px 0 0;
+    color: var(--console-copy);
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
-  .research-metrics > div { display: flex; flex-direction: column; padding-inline: 18px; }
-  .research-metrics > div:first-child { padding-inline-start: 0; }
-  .research-metrics > div + div { border-inline-start: 1px solid var(--console-line); }
-  .research-metrics dt { font-size: 0.95rem; line-height: 1.35; font-weight: 500; }
-  .research-metrics dd { order: -1; margin: 0 0 6px; color: var(--console-text); font-size: 2.25rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .research-metrics dd a { color: var(--console-accent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  .research-metrics small { display: block; margin-top: 4px; color: var(--console-muted); font-size: 0.82rem; }
-  @media screen and (max-width: 600px) {
-    .research-metrics { grid-template-columns: 1fr; padding: 0; }
-    .research-metrics > div { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
-    .research-metrics > div + div { border-inline-start: 0; border-top: 1px solid var(--console-line); }
-    .research-metrics dd { order: 0; margin: 0; font-size: 1.75rem; }
-  }
+  .research-summary strong { font-weight: 600; }
 </style>
 
 <div class="research-console">
@@ -114,24 +104,13 @@ redirect_from:
           </a>
 
         </nav>
+        <p class="research-summary">
+          <span><strong>1,425</strong> citations <span aria-hidden="true">·</span></span>
+          <span><strong>24</strong> SSCI/SCI articles (<strong>19</strong> as first or corresponding author)</span>
+        </p>
       </div>
 
     </section>
-
-    <dl class="research-metrics" aria-label="Research metrics">
-      <div>
-        <dt>Google Scholar Citations<small>All time · 13 Dec 2026</small></dt>
-        <dd><a href="https://scholar.google.com/citations?user=k0KssJUAAAAJ&amp;hl=en" aria-label="1,425 citations on Google Scholar">1,425</a></dd>
-      </div>
-      <div>
-        <dt>SSCI / SCI Articles</dt>
-        <dd>24</dd>
-      </div>
-      <div>
-        <dt>First or Corresponding Author<small>of SSCI / SCI articles</small></dt>
-        <dd>19</dd>
-      </div>
-    </dl>
 
     <section class="console-publications" aria-labelledby="highlighted-publications-title">
       <div class="console-section-heading">
