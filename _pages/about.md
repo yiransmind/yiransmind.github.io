@@ -8,8 +8,8 @@ redirect_from:
 ---
 
 <div class="console-intro">
-  <p data-zh="杜一冉是剑桥大学教育学博士研究生，获哈佛大学硕士学位。他近期关注人工智能介导的认识依赖，探讨学习者如何借助人工智能评估证据，以及在什么情况下会把判断交给人工智能。">Yiran Du is a PhD student in Education at the University of Cambridge and holds a master’s degree from Harvard University. His recent work on AI-mediated epistemic dependence explores how learners use AI to evaluate evidence and when they defer to it instead of making their own judgements.</p>
-  <p><span data-zh="他的研究领域包括人工智能在教育中的应用、人与人工智能的交互、信息系统和认知心理学。研究成果发表于《">His research spans AI in education, human–AI interaction, information systems, and cognitive psychology. His work has appeared in </span><em>Educational Psychology Review</em><span data-zh="》《">, </span><em>International Journal of STEM Education</em><span data-zh="》和《">, and </span><em>Telematics and Informatics</em><span data-zh="》等期刊。他也为多本学术期刊审稿。">, among others. He also reviews for a range of academic journals.</span></p>
+  <p data-zh="杜一冉是剑桥大学教育学博士研究生，获哈佛大学硕士学位。他的研究方向包括人工智能在教育中的应用、人与人工智能的交互、信息系统和认知心理学。">Yiran Du is a PhD student in Education at the University of Cambridge and holds a master’s degree from Harvard University. His research focuses on AI in education, human–AI interaction, information systems, and cognitive psychology.</p>
+  <p><span data-zh="他的研究成果发表于《">His work has appeared in </span><em>Educational Psychology Review</em><span data-zh="》《">, </span><em>International Journal of STEM Education</em><span data-zh="》和《">, and </span><em>Telematics and Informatics</em><span data-zh="》等期刊。他还为多本学术期刊审稿。">, among others. He also reviews for a range of academic journals.</span></p>
 </div>
 
 <nav class="console-profile-links" aria-label="Academic profiles">

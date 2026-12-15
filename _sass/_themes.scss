@@ -14,7 +14,8 @@ $paragraph-indent           : false; // true, false (default)
 $indent-var                 : 1.3em;
 
 /* System typefaces */
-$serif                      : "Times New Roman", Times, serif;
+// Latin glyphs use Times New Roman. Chinese text falls through to the device’s Song typeface.
+$serif                      : "Times New Roman", Times, "Liberation Serif", "SimSun", "宋体", "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", serif;
 // Existing template selectors use this legacy variable for the site’s text.
 $sans-serif                 : $serif;
 $monospace                  : Monaco, Consolas, "Lucida Console", monospace;

@@ -8,8 +8,6 @@
   --accent: #72dacc;
   --tint: rgba(95, 210, 197, 0.11);
   --line: rgba(166, 196, 216, 0.2);
-  --serif: Georgia, "Iowan Old Style", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   --gutter: clamp(24px, 5vw, 80px);
   --top: clamp(56px, 5.6vw, 86px);
   --reading-width: 840px;
@@ -19,7 +17,7 @@
   --heading-height: 1.15;
   margin: 0;
   padding: 0;
-  font: 400 var(--body-size)/var(--leading) var(--sans);
+  font: 400 var(--body-size)/var(--leading) $serif;
   background: var(--background);
   color: var(--copy);
   -webkit-font-smoothing: antialiased;
@@ -54,9 +52,9 @@ html[lang="zh-Hans"] .research-home-body {
 
   h1, h2, .console-name, .console-mobile-home {
     color: var(--heading);
-    font-family: var(--serif);
+    font-family: $serif;
     font-weight: 400;
-    letter-spacing: -0.025em;
+    letter-spacing: normal;
     line-height: 1.25;
   }
 
@@ -230,7 +228,7 @@ html[lang="zh-Hans"] .research-console {
 .research-page-content {
   p, .publication-title { text-wrap: pretty; }
   strong { color: var(--heading); font-weight: 600; }
-  em { font-family: var(--serif); }
+  em { font-family: $serif; }
   ul { list-style: none; }
 }
 
@@ -276,12 +274,12 @@ html[lang="zh-Hans"] .research-console {
 /* Papers use the same title and citation styles in both lists. */
 .publication-title {
   display: block;
-  font: 400 1.12rem/1.44 var(--serif);
+  font: 400 1.12rem/1.44 $serif;
   color: var(--heading);
 }
 
 html[lang="zh-Hans"] .publication-title {
-  font: 400 1.02rem/1.66 var(--sans);
+  font: 400 1.02rem/1.66 $serif;
 }
 
 .publication-copy small, .publication-authors, .publication-venue {
@@ -588,7 +586,7 @@ html[lang="zh-Hans"] .publication-title {
   align-items: center;
   justify-content: space-between;
   min-height: 66px;
-  font: 500 1.22rem/1.3 var(--sans);
+  font: 500 1.22rem/1.3 $serif;
   font-variant-numeric: tabular-nums;
   color: var(--heading);
   cursor: pointer;
