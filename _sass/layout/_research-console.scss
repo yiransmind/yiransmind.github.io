@@ -549,6 +549,8 @@ html[lang="zh-Hans"] .publication-title {
   }
 }
 
+.publication-year-select { display: none; }
+
 .publication-years {
   flex: 1;
   display: flex;
@@ -760,7 +762,10 @@ html[lang="zh-Hans"] .publication-title {
     --meta-size: 0.9375rem;
   }
 
+  html[lang="zh-Hans"] .research-home-body { --leading: 1.8; }
+
   .research-console {
+    container: phone / inline-size;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     h1 { font-size: 2.24rem; }
@@ -772,7 +777,7 @@ html[lang="zh-Hans"] .publication-title {
     grid-area: 1 / 1;
     width: 100%;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: minmax(44px, 1fr) minmax(0, max-content) minmax(44px, 1fr);
     gap: 6px;
     margin: 0;
     padding: 10px var(--gutter);
@@ -817,10 +822,11 @@ html[lang="zh-Hans"] .publication-title {
     justify-self: center;
     align-items: center;
     gap: 9px;
+    min-width: 0;
     min-height: 44px;
     font-size: 1.25rem;
     text-decoration: none;
-    img { display: block; border-radius: 50%; object-fit: cover; }
+    img { display: block; flex: none; border-radius: 50%; object-fit: cover; }
   }
 
   /* Overlay the reading column so opening navigation keeps the page in place. */
@@ -864,6 +870,13 @@ html[lang="zh-Hans"] .publication-title {
   .research-console .console-theme { font-size: 0.96rem; }
 
   .research-page-header { padding-right: 0; margin-bottom: 20px; }
+  .publication-years .publication-count { font-size: 0.875rem; }
+  .publication-search input { height: auto; min-height: 44px; }
+  .publication-index-options { flex-wrap: wrap; column-gap: 12px; }
+  .publication-index-toggle {
+    white-space: normal;
+    input { flex: none; }
+  }
   .publication-row { gap: 14px; padding-block: 16px; }
   .publication-tags a, .publication-tags button { min-height: 40px; }
   .publication-tags { font-size: 0.84rem; }
@@ -925,4 +938,69 @@ html[lang="zh-Hans"] .publication-title {
   .console-section-heading h2 { font-size: 1.16rem; }
   .console-section-heading a { font-size: 0.83rem; }
   .console-profile-links { gap: 2px 8px; }
+}
+
+/* Use the available width relative to the reader's font size. */
+@container phone (max-width: 17em) {
+  .console-tools .console-language[lang="en"] {
+    span { display: none; }
+    &::after { content: "EN"; }
+  }
+
+  .publication-filters:not([hidden]) {
+    display: block;
+    position: static;
+    padding-block: 6px;
+  }
+  .publication-years { display: none; }
+  .publication-year-select {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.35em 0.55em;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--rail);
+    color: var(--heading);
+    font: inherit;
+    line-height: 1.35;
+  }
+
+  .publication-index-options {
+    border: 0;
+    padding: 0;
+    margin-top: 4px;
+    justify-content: space-between;
+  }
+  .publication-index-toggle { justify-content: space-between; }
+  .publication-theme-groups {
+    summary, .publication-tags a, .publication-tags button { scroll-margin-top: 1rem; }
+  }
+}
+
+@container phone (max-width: 15em) {
+  html[lang="en"] .research-console h1 { font-size: clamp(1.4rem, 15cqi, 2.24rem); }
+  .console-mobile-home img { display: none; }
+  .console-tools { padding-inline: 10px; gap: 4px; }
+  .console-nav a, .research-console .console-theme {
+    gap: 10px;
+    padding-inline: 8px;
+    overflow-wrap: anywhere;
+  }
+  .publication-index-toggle { width: 100%; }
+  .publication-row { grid-template-columns: 1fr; gap: 4px; }
+  .publication-note a, .education-entry .education-dates, .education-entry .education-location { white-space: normal; }
+  .citation-dialog .citation-actions {
+    button, a { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; }
+  }
+}
+
+@container phone (max-width: 11em) {
+  .console-tools {
+    padding-inline: 2px;
+    gap: 2px;
+    .console-mobile-toggle, .console-language { justify-content: center; }
+  }
+  .console-mobile-home { font-size: 1.05rem; }
+  .console-nav a i, .research-console .console-theme i { display: none; }
 }

@@ -218,6 +218,27 @@
     return { group, year: title.textContent, button, count: addCount(button), papers };
   });
 
+  // Both year controls use the same selection, counts and shareable URL.
+  const yearSelect = document.createElement('select');
+  yearSelect.className = 'publication-year-select';
+  yearSelect.setAttribute('aria-label', years.getAttribute('aria-label'));
+  yearSelect.add(new Option('', 'all'));
+  groups.forEach(({ year }) => yearSelect.add(new Option(year, year)));
+  years.after(yearSelect);
+
+  function syncYearSelect() {
+    yearSelect.options[0].text = all.querySelector('span').textContent + ' ' + allCount.textContent;
+    groups.forEach(({ year, count }, index) => {
+      yearSelect.options[index + 1].text = year + ' ' + count.textContent;
+    });
+    yearSelect.value = selected ? selected.year : 'all';
+  }
+
+  // Language changes also translate the original "All" label.
+  new MutationObserver(syncYearSelect).observe(document.documentElement, {
+    attributes: true, attributeFilter: ['lang']
+  });
+
   function applyFilters() {
     const terms = normalize(search.value.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '')).split(' ').filter(Boolean);
     clear.hidden = !search.value;
@@ -246,6 +267,7 @@
       group.classList.toggle('single-year', selected === entry);
     });
     allCount.textContent = '(' + allMatches + ')';
+    syncYearSelect();
     controls.querySelector('.result-matches').textContent = matches;
     controls.querySelector('.result-total').textContent = total;
     empty.hidden = matches !== 0;
@@ -323,6 +345,9 @@
     searching = false;
     update(null, true);
     search.focus();
+  });
+  yearSelect.addEventListener('change', () => {
+    update(groups.find(entry => entry.year === yearSelect.value) || null);
   });
   all.addEventListener('click', () => update(null));
   groups.forEach(entry => entry.button.addEventListener('click', () => update(entry)));

@@ -147,7 +147,19 @@
     if (zh !== original) updates.push(active => element.setAttribute(attribute, active ? zh : original));
   });
   const search = root.querySelector('.publication-search input');
-  if (search) translate(search, 'placeholder', '搜索中英文标题、作者、期刊或 DOI');
+  if (search) {
+    const fullHint = search.placeholder;
+    const yearSelect = root.querySelector('.publication-year-select');
+    function updateHint() {
+      const chinese = document.documentElement.lang === 'zh-Hans';
+      const compact = yearSelect && yearSelect.offsetWidth > 0;
+      search.placeholder = compact
+        ? (chinese ? '搜索论文' : 'Search')
+        : (chinese ? '搜索中英文标题、作者、期刊或 DOI' : fullHint);
+    }
+    updates.push(updateHint);
+    if (yearSelect && 'ResizeObserver' in window) new ResizeObserver(updateHint).observe(yearSelect);
+  }
 
   const heading = root.querySelector('.research-page-header h1');
   const pageTitle = heading ? labels[heading.textContent.trim()] : labels.Home;
