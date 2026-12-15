@@ -1,5 +1,25 @@
+/* Only Han characters and full-width punctuation use this subset. */
+@font-face {
+  font-family: "Noto Serif SC Web";
+  src: url("/assets/fonts/noto-serif-sc-site.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+FF01-FFEF;
+}
+
+@each $face, $weight, $style in (regular, 400, normal), (italic, 400, italic), (bold, 700, normal) {
+  @font-face {
+    font-family: "Tinos Web";
+    src: url("/assets/fonts/tinos-#{$face}.woff2") format("woff2");
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+    unicode-range: U+0000-024F, U+2000-206F, U+20AC, U+2122, U+2212, U+FB00-FB04;
+  }
+}
+
 /* Shared layout for the bilingual academic site. */
 .research-home-body {
+  --site-serif: #{$serif};
   --background: #101c29;
   --rail: #0c1723;
   --heading: #f1f5f8;
@@ -17,7 +37,7 @@
   --heading-height: 1.15;
   margin: 0;
   padding: 0;
-  font: 400 var(--body-size)/var(--leading) $serif;
+  font: 400 var(--body-size)/var(--leading) var(--site-serif);
   background: var(--background);
   color: var(--copy);
   -webkit-font-smoothing: antialiased;
@@ -52,7 +72,7 @@ html[lang="zh-Hans"] .research-home-body {
 
   h1, h2, .console-name, .console-mobile-home {
     color: var(--heading);
-    font-family: $serif;
+    font-family: var(--site-serif);
     font-weight: 400;
     letter-spacing: normal;
     line-height: 1.25;
@@ -228,7 +248,7 @@ html[lang="zh-Hans"] .research-console {
 .research-page-content {
   p, .publication-title { text-wrap: pretty; }
   strong { color: var(--heading); font-weight: 600; }
-  em { font-family: $serif; }
+  em { font-family: var(--site-serif); }
   ul { list-style: none; }
 }
 
@@ -274,12 +294,12 @@ html[lang="zh-Hans"] .research-console {
 /* Papers use the same title and citation styles in both lists. */
 .publication-title {
   display: block;
-  font: 400 1.12rem/1.44 $serif;
+  font: 400 1.12rem/1.44 var(--site-serif);
   color: var(--heading);
 }
 
 html[lang="zh-Hans"] .publication-title {
-  font: 400 1.02rem/1.66 $serif;
+  font: 400 1.02rem/1.66 var(--site-serif);
 }
 
 .publication-copy small, .publication-authors, .publication-venue {
@@ -586,7 +606,7 @@ html[lang="zh-Hans"] .publication-title {
   align-items: center;
   justify-content: space-between;
   min-height: 66px;
-  font: 500 1.22rem/1.3 $serif;
+  font: 500 1.22rem/1.3 var(--site-serif);
   font-variant-numeric: tabular-nums;
   color: var(--heading);
   cursor: pointer;
@@ -714,11 +734,17 @@ html[lang="zh-Hans"] .publication-title {
   }
 }
 
+/* A phone may substitute its default sans face for a missing local Song font. */
+@media screen and (max-width: 800px), screen and (pointer: coarse) {
+  .research-home-body { --site-serif: "Noto Serif SC Web", #{$serif}; }
+}
+
 @media screen and (max-width: 800px) {
   .research-home-body {
     --gutter: clamp(18px, 5vw, 32px);
     --top: 28px;
-    --meta-size: 0.9rem;
+    --body-size: 1.0625rem;
+    --meta-size: 0.9375rem;
   }
 
   .research-console {
