@@ -42,7 +42,7 @@ redirect_from:
 <section class="console-publications" aria-labelledby="highlighted-publications-title">
   <div class="console-section-heading">
     <h2 id="highlighted-publications-title">Highlighted publications</h2>
-    <a href="/publications/" aria-label="View all publications"><span>View all</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <a href="/publications/?year=all" aria-label="View all publications"><span>View all</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
   </div>
   <div class="publication-list">
     <a class="publication-row" href="/files/publications/epistemic-dependence.pdf">

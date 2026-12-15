@@ -33,6 +33,136 @@
   const empty = document.querySelector('.publication-empty');
   const all = years.querySelector('button');
 
+  // Citation text always uses the published English title, even in the Chinese view.
+  const dialog = document.querySelector('.citation-dialog');
+  const preview = dialog.querySelector('.citation-text');
+  const download = dialog.querySelector('[download]');
+  const feedback = dialog.querySelector('.citation-feedback');
+  const metadata = JSON.parse(document.getElementById('citation-data').textContent);
+  let downloadUrl;
+
+  function apaName(name, editor = false) {
+    const [family, given] = name.split(', ');
+    const initials = given.split(' ').map(part =>
+      part.split('-').map(word => word[0] + '.').join('-')
+    ).join(' ');
+    return editor ? initials + ' ' + family : family + ', ' + initials;
+  }
+
+  function authorList(names) {
+    if (names.length === 1) return names[0];
+    return names.slice(0, -1).join(', ') + ', & ' + names[names.length - 1];
+  }
+
+  function showAPA(record) {
+    const { authors, editors, title, venue, year, doi, volume, issue, pages, article, online } = record;
+    const byline = authorList(authors.map(name => apaName(name)));
+    const end = /[.?!]$/.test(title) ? ' ' : '. ';
+    preview.replaceChildren(byline + ' (' + year + '). ' + title + end);
+    const italic = document.createElement('i');
+    const range = pages && pages.replace(/-/g, '–');
+    if (editors) {
+      preview.append('In ' + editors.map(name => apaName(name, true)).join(' & ') + ' (Eds.), ');
+      italic.textContent = record.apaBookTitle || venue;
+      preview.append(italic, ' (pp. ' + range + '). ' + record.publisher);
+    } else {
+      italic.textContent = venue + (volume ? ', ' + volume : '');
+      preview.append(italic);
+      if (issue) preview.append('(' + issue + ')');
+      if (article) preview.append(', Article ' + article);
+      else if (range) preview.append(', ' + range);
+      if (online) preview.append('. Advance online publication');
+    }
+    preview.append('. https://doi.org/' + doi);
+  }
+
+  function bibTeX(record, key) {
+    const { authors, editors, title, year, venue, doi, volume, issue, pages, article, online } = record;
+    const fields = { author: authors.join(' and '), title: '{' + title + '}', year };
+    if (editors) {
+      fields.booktitle = venue;
+      fields.editor = editors.join(' and ');
+      fields.publisher = record.publisher;
+    } else {
+      fields.journal = venue;
+      if (volume) fields.volume = volume;
+      if (issue) fields.number = issue;
+      if (article) fields.pages = article;
+      if (online) fields.note = 'Advance online publication';
+    }
+    if (pages) fields.pages = pages.replace(/[-–]/g, '--');
+    fields.doi = doi;
+    fields.url = 'https://doi.org/' + doi;
+    const body = Object.entries(fields).map(([field, value]) => {
+      const text = field === 'url' || field === 'doi' ? value :
+        value.replace(/[&%$#_]/g, character => '\\' + character).replace(/[’‘]/g, "'").replace(/–/g, '--');
+      return '  ' + field + ' = {' + text + '}';
+    }).join(',\n');
+    return '@' + (editors ? 'incollection' : 'article') + '{' + key + ',\n' + body + '\n}\n';
+  }
+
+  function addCitationButton(row, paper, record) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.id = paper.id + '-cite';
+    button.textContent = 'Cite';
+    button.dataset.zh = '引用';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-labelledby', button.id + ' ' + paper.id);
+    row.querySelector('.publication-tags').append(button);
+    button.addEventListener('click', () => {
+      showAPA(record);
+      const key = record.authors[0].split(',')[0] + record.year +
+        record.doi.split('/').pop().replace(/[^a-z0-9]/gi, '');
+      downloadUrl = URL.createObjectURL(new Blob([bibTeX(record, key)], { type: 'application/x-bibtex;charset=utf-8' }));
+      download.href = downloadUrl;
+      download.download = key + '.bib';
+      feedback.textContent = '';
+      dialog.showModal();
+    });
+  }
+
+  dialog.querySelector('.citation-header button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    URL.revokeObjectURL(downloadUrl);
+    download.removeAttribute('href');
+  });
+  dialog.querySelector('.citation-actions button').addEventListener('click', async () => {
+    const zh = document.documentElement.lang.startsWith('zh');
+    const text = preview.textContent;
+    try {
+      // Offer formatted text to word processors and plain text to other apps.
+      if (window.ClipboardItem && navigator.clipboard.write) {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/plain': new Blob([text], { type: 'text/plain' }),
+          'text/html': new Blob([preview.innerHTML], { type: 'text/html' })
+        })]);
+      } else {
+        await navigator.clipboard.writeText(text);
+      }
+      feedback.textContent = zh ? '已复制 APA 引用。' : 'APA citation copied.';
+    } catch {
+      preview.focus();
+      window.getSelection().selectAllChildren(preview);
+      feedback.textContent = zh ? '已选中引用，请手动复制。' : 'Citation selected. Use your device’s Copy command.';
+    }
+  });
+
+  const searchBox = document.querySelector('.publication-search');
+  const search = searchBox.querySelector('input');
+  const clear = searchBox.querySelector('button');
+
+  function normalize(text) {
+    return text.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '')
+      .replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  }
+
   function addCount(button) {
     const count = document.createElement('span');
     count.className = 'publication-count';
@@ -62,12 +192,27 @@
         link.id = paper.id + '-' + link.textContent.toLowerCase();
         link.setAttribute('aria-labelledby', link.id + ' ' + paper.id);
       });
-      return { row, indexed };
+
+      const doi = row.querySelector('a[href*="doi.org/"]').pathname.slice(1);
+      const authors = row.querySelector('.publication-authors').textContent;
+      const venue = row.querySelector('.publication-venue');
+      const details = metadata[doi];
+      if (details) {
+        addCitationButton(row, paper, {
+          ...details, doi, title: paper.textContent.trim(), year: title.textContent.trim(),
+          venue: venue.querySelector('em').textContent.trim()
+        });
+      }
+      const keywords = [paper.textContent, authors, venue.textContent, doi];
+      if (details) keywords.push(...details.authors);
+      return { row, indexed, paper, keywords };
     });
     return { group, year: title.textContent, button, count: addCount(button), papers };
   });
 
   function applyFilters() {
+    const terms = normalize(search.value.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '')).split(' ').filter(Boolean);
+    clear.hidden = !search.value;
     let total = 0;
     let matches = 0;
     let allMatches = 0;
@@ -76,8 +221,9 @@
       const { group, button, count, papers } = entry;
       const inYear = !selected || selected === entry;
       let shown = 0;
-      papers.forEach(({ row, indexed }) => {
-        row.hidden = indexedOnly.checked && !indexed;
+      papers.forEach(({ row, indexed, words }) => {
+        const found = terms.every(term => term === 'ai' ? words.includes(' ai ') : words.includes(term));
+        row.hidden = (indexedOnly.checked && !indexed) || !found;
         if (!row.hidden) shown++;
       });
       allMatches += shown;
@@ -112,23 +258,64 @@
   const fallback = requested === 'all' ? null : groups.find(entry => entry.group.open);
   let selected = bookmarked || chosen || fallback || null;
   indexedOnly.checked = params.get('index') === 'ssci-sci';
-  applyFilters();
-  controls.hidden = false;
-  if (bookmarked) scrollToResults();
+  search.value = params.get('q') || '';
+  if (!requested && search.value && !bookmarked) selected = null;
+  let beforeSearch = selected;
 
-  function update(entry) {
-    const scrolled = controls.getBoundingClientRect().top <= 1;
+  // The language script registers both titles before DOMContentLoaded.
+  document.addEventListener('DOMContentLoaded', () => {
+    groups.forEach(({ papers }) => papers.forEach(item => {
+      const words = normalize(item.keywords.concat(item.paper.dataset.zhTitle || '').join(' '));
+      const ai = /\bai\b|artificial intelligence|人工智能/.test(words);
+      item.words = ' ' + words + (ai ? ' ai artificial intelligence 人工智能 ' : ' ');
+    }));
+    applyFilters();
+    controls.hidden = false;
+    searchBox.hidden = false;
+    if (bookmarked) scrollToResults();
+  });
+
+  function update(entry, fromSearch = false) {
+    const scrolled = !fromSearch && controls.getBoundingClientRect().top <= 1;
     selected = entry;
     applyFilters();
     const url = new URL(location.href);
     url.searchParams.set('year', selected ? selected.year : 'all');
     if (indexedOnly.checked) url.searchParams.set('index', 'ssci-sci');
     else url.searchParams.delete('index');
+    if (search.value.trim()) url.searchParams.set('q', search.value.trim());
+    else url.searchParams.delete('q');
     url.hash = '';
     history.replaceState(history.state, '', url);
     if (scrolled) scrollToResults();
   }
 
+  let searching = Boolean(search.value.trim());
+  function searchPapers() {
+    const hasText = Boolean(search.value.trim());
+    // Start with the entire archive. Readers can then narrow the results by year.
+    if (hasText && !searching) beforeSearch = selected;
+    const scope = hasText === searching ? selected : (hasText ? null : beforeSearch);
+    searching = hasText;
+    update(scope, true);
+  }
+
+  search.addEventListener('input', event => {
+    if (!event.isComposing) searchPapers();
+  });
+  search.addEventListener('compositionend', searchPapers);
+  clear.addEventListener('click', () => {
+    search.value = '';
+    searchPapers();
+    search.focus();
+  });
+  empty.querySelector('button').addEventListener('click', () => {
+    indexedOnly.checked = false;
+    search.value = '';
+    searching = false;
+    update(null, true);
+    search.focus();
+  });
   all.addEventListener('click', () => update(null));
   groups.forEach(entry => entry.button.addEventListener('click', () => update(entry)));
   indexedOnly.addEventListener('change', () => update(selected));

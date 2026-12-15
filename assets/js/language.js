@@ -10,6 +10,9 @@
     'Biography': '个人简介',
     'Education': '教育经历',
     'Publications': '学术论文',
+    'Search publications': '搜索论文',
+    'Clear search': '清除搜索',
+    'Close citation': '关闭引用窗口',
     'Filter publications by year': '按发表年份筛选论文',
     'Academic Service': '学术服务',
     'Contact': '联系方式',
@@ -72,7 +75,7 @@
     '10.1002/jcal.70174': '教师会对人工智能上瘾吗？基于 I-PACE 模型探究教师依赖生成式人工智能的影响因素',
     '10.1007/s00146-026-03294-1': '人工智能介导学习中的认识依赖',
     '10.1080/02602938.2026.2732250': '高校学生在人工智能介导学习中的认识依赖：判断与责任的分析框架',
-    '10.1515/iral-2026-0092': '小学生在英语口语练习中对社交机器人的短期接受度：基于“计算机是社会行动者”（CASA）范式的解释型序列混合方法研究——以中国一所民办小学为例',
+    '10.1515/iral-2026-0092': '中国小学生在英语口语练习中对社交机器人的接受度：基于“计算机是社会行动者”（CASA）范式的解释型序列混合方法研究',
     '10.1111/ijal.70204': '以英语为外语的小学生对人工智能辅助阅读的接受度与学习投入',
     '10.1016/j.ijer.2026.102963': '对话式阅读对儿童阅读素养的影响及其调节因素：基于 2000 至 2025 年研究的三层元分析',
     '10.1111/ijal.12827': '在人工智能介导的非正式数字化英语学习中，学习者如何接受和使用人工智能生成的多模态内容？',
@@ -127,7 +130,11 @@
 
   root.querySelectorAll('.publication-year-content .publication-title').forEach(title => {
     const link = title.closest('li').querySelector('a[href*="doi.org/"]');
-    if (link) translate(title, 'textContent', titles[link.pathname.slice(1)]);
+    const chineseTitle = link && titles[link.pathname.slice(1)];
+    if (chineseTitle) {
+      title.dataset.zhTitle = chineseTitle;
+      translate(title, 'textContent', chineseTitle);
+    }
   });
   root.querySelectorAll('.publication-copy .publication-title').forEach(title => {
     const file = title.closest('a').pathname.split('/').pop().replace(/\.pdf$/, '');
@@ -139,6 +146,9 @@
     const zh = labels[original] || original.replace('Google Scholar', '谷歌学术').replace(' (opens in a new tab)', '（在新标签页打开）');
     if (zh !== original) updates.push(active => element.setAttribute(attribute, active ? zh : original));
   });
+  const search = root.querySelector('.publication-search input');
+  if (search) translate(search, 'placeholder', '搜索中英文标题、作者、期刊或 DOI');
+
   const heading = root.querySelector('.research-page-header h1');
   const pageTitle = heading ? labels[heading.textContent.trim()] : labels.Home;
   if (pageTitle) translate(document, 'title', pageTitle + ' - ' + labels['Yiran Du']);

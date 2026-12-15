@@ -9,6 +9,12 @@ permalink: /publications/
   <p><span data-zh="大部分论文可直接下载。如需其他论文的全文，请通过">Most papers are open access. If a PDF is unavailable, request a copy by </span><a href="mailto:yd392@cam.ac.uk" data-zh="电子邮件">email</a><span data-zh="或 "> or via </span><a href="https://www.researchgate.net/profile/Yiran-Du-4">ResearchGate</a><span data-zh=" 与我联系。">.</span></p>
 </div>
 
+<div class="publication-search" role="search" hidden>
+  <i class="fas fa-search" aria-hidden="true"></i>
+  <input type="search" aria-label="Search publications" placeholder="Title, author, journal or DOI" autocomplete="off" />
+  <button type="button" aria-label="Clear search" hidden><i class="fas fa-times" aria-hidden="true"></i></button>
+</div>
+
 <div class="publication-filters" hidden>
   <div class="publication-years" role="group" aria-label="Filter publications by year">
     <button type="button"><span data-zh="全部">All</span></button>
@@ -26,6 +32,24 @@ permalink: /publications/
 
 {% include pub.md %}
 
-<p class="publication-empty" hidden data-zh="没有匹配的论文。请选择其他年份或关闭筛选。">No matching publications. Select another year or turn off the filter.</p>
+<div class="publication-empty" hidden>
+  <span data-zh="未找到符合条件的论文。">No matching publications.</span>
+  <button type="button" data-zh="清除筛选">Clear filters</button>
+</div>
+
+<script type="application/json" id="citation-data">{{ site.data.citations | jsonify }}</script>
+<dialog class="citation-dialog" aria-labelledby="citation-heading">
+  <div class="citation-header">
+    <h2 id="citation-heading" data-zh="引用论文">Cite this work</h2>
+    <button type="button" aria-label="Close citation" autofocus><i class="fas fa-times" aria-hidden="true"></i></button>
+  </div>
+  <div class="citation-style" data-zh="APA 第 7 版">APA 7th edition</div>
+  <p class="citation-text" lang="en" tabindex="0"></p>
+  <div class="citation-actions">
+    <button type="button" data-zh="复制 APA 引用">Copy APA</button>
+    <a download data-zh="下载 BibTeX">Download BibTeX</a>
+  </div>
+  <div class="citation-feedback" role="status" aria-live="polite"></div>
+</dialog>
 
 <a class="page-top-link" href="#top"><i class="fas fa-arrow-up" aria-hidden="true"></i><span data-zh="返回顶部">Back to top</span></a>

@@ -119,7 +119,7 @@
     <span class="publication-venue" markdown="1">*Assessment & Evaluation in Higher Education*</span>
     <span class="publication-tags" markdown="1"><span>SSCI</span> <span>IF 6.9</span> [DOI](https://doi.org/10.1080/02602938.2026.2732250) [PDF](/files/publications/epistemic-dependence-higher-education.pdf)</span>
 
-  - <span class="publication-title" markdown="1">A sequential explanatory mixed-methods study on the short-term acceptance of a social robot for EFL speaking practice in a Chinese private primary school: Insights from the Computers Are Social Actors (CASA) paradigm</span>
+  - <span class="publication-title" markdown="1">A sequential explanatory mixed-methods study on the acceptance of a social robot for EFL speaking practice among Chinese primary school students: Insights from the Computers Are Social Actors (CASA) paradigm</span>
     <span class="publication-authors" markdown="1">Li, J., He, H., Wang, C., Zou, B., & **Du, Y.**\* (2026)</span>
     <span class="publication-venue" markdown="1">*International Review of Applied Linguistics in Language Teaching*</span>
     <span class="publication-tags" markdown="1"><span>SSCI</span> <span>IF 2.7</span> [DOI](https://doi.org/10.1515/iral-2026-0092) [PDF](/files/publications/social-robot-efl-speaking.pdf)</span>
@@ -130,7 +130,7 @@
     <span class="publication-tags" markdown="1"><span>SSCI</span> <span>IF 3.8</span> [DOI](https://doi.org/10.1111/ijal.70204) [PDF](/files/publications/ai-supported-reading.pdf)</span>
 
   - <span class="publication-title" markdown="1">Effects and moderators of dialogic reading on children’s reading literacy: A three-level meta-analysis on studies from 2000 to 2025</span>
-    <span class="publication-authors" markdown="1">Tang, M., Lau, K. L.\*, & **Du, Y.** (2026)</span>
+    <span class="publication-authors" markdown="1">Tang, M., Lau, K.-L.\*, & **Du, Y.** (2026)</span>
     <span class="publication-venue" markdown="1">*International Journal of Educational Research*</span>
     <span class="publication-tags" markdown="1"><span>SSCI</span> <span>IF 3.3</span> [DOI](https://doi.org/10.1016/j.ijer.2026.102963) [PDF](/files/publications/dialogic-reading-meta-analysis.pdf)</span>
 
@@ -151,7 +151,7 @@
 
   - <span class="publication-title" markdown="1">Teachers’ perceptions of the current practices and challenges in English for academic purposes: A survey study at universities in Shanghai, China</span>
     <span class="publication-authors" markdown="1">Zhang, W., Zou, B.\*, & **Du, Y.** (2026)</span>
-    <span class="publication-venue" markdown="1">*International Journal of English for Academic Purposes*</span>
+    <span class="publication-venue" markdown="1">*International Journal of English for Academic Purposes: Research and Practice*</span>
     <span class="publication-tags" markdown="1">[DOI](https://doi.org/10.3828/ijeap.2026.2) [PDF](/files/publications/eap-teachers-shanghai.pdf)</span>
 
   - <span class="publication-title" markdown="1">Examining Chinese international students’ continuance intention to use AI systems for speaking practice: Insights from acculturative stress and the expectation–confirmation model</span>
@@ -178,7 +178,7 @@
     <span class="publication-venue" markdown="1">*International Journal of Human–Computer Interaction*</span>
     <span class="publication-tags" markdown="1"><span>SCI</span> <span>IF 6.1</span> [DOI](https://doi.org/10.1080/10447318.2024.2356398)</span>
 
-  - <span class="publication-title" markdown="1">Personalising AI tools for second language speaking: The role of gender and autistic traits</span>
+  - <span class="publication-title" markdown="1">Personalizing AI tools for second language speaking: The role of gender and autistic traits</span>
     <span class="publication-authors" markdown="1">**Du, Y.**\*, Wang, C., Zou, B.\*, & Xia, Y. (2025)</span>
     <span class="publication-venue" markdown="1">*Frontiers in Psychiatry*</span>
     <span class="publication-tags" markdown="1"><span>SCI</span> <span>IF 3.8</span> [DOI](https://doi.org/10.3389/fpsyt.2024.1464575) [PDF](/files/publications/personalising-ai-speaking-tools.pdf)</span>
@@ -213,7 +213,7 @@
     <span class="publication-tags" markdown="1"><span>SSCI</span> <span>IF 8.0</span> [DOI](https://doi.org/10.1016/j.system.2024.103533)</span>
 
   - <span class="publication-title" markdown="1">Exploring EFL learners’ perceived promise and limitations of using an artificial intelligence speech evaluation system for speaking practice</span>
-    <span class="publication-authors" markdown="1">Zou, B., Liviero, S., Li, M., Zhang, W., **Du, Y.**\*, & Xing, P. (2024)</span>
+    <span class="publication-authors" markdown="1">Zou, B., Liviero, S., Ma, Q., Zhang, W., **Du, Y.**\*, & Xing, P. (2024)</span>
     <span class="publication-venue" markdown="1">*System*</span>
     <span class="publication-tags" markdown="1"><span>SSCI</span> <span>IF 8.0</span> [DOI](https://doi.org/10.1016/j.system.2024.103497)</span>
 
