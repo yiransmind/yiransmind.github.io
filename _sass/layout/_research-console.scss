@@ -854,3 +854,34 @@ html[lang="zh-Hans"] .publication-title {
   .console-section-heading a { font-size: 0.83rem; }
   .console-profile-links { gap: 2px 8px; }
 }
+
+/* The home page starts at the left gutter, including on wide displays. */
+.research-console.is-home {
+  .console-identity {
+    text-align: left;
+    padding-left: 14px;
+    > a { margin-left: 0; }
+  }
+
+  .console-main, .console-tools {
+    justify-self: start;
+    margin-left: var(--gutter);
+  }
+
+  @media screen and (max-width: 800px) {
+    .console-sidebar-inner { margin-left: 0; }
+    .console-tools {
+      margin-left: 0;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: clamp(12px, 4vw, 22px);
+    }
+    .console-mobile-home {
+      grid-area: 1 / 1;
+      justify-self: start;
+      img { display: block; }
+    }
+    .console-mobile-toggle { grid-area: 1 / 2; }
+    .console-language { grid-area: 1 / 3; }
+    .console-profile-links { justify-content: flex-start; }
+  }
+}

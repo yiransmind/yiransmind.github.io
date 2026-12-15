@@ -2,7 +2,7 @@
 layout: research-home
 ---
 
-<div class="research-console">
+<div class="research-console{% if page.url == '/' %} is-home{% endif %}">
   {% include research-sidebar.html %}
   <main class="console-main research-page-main">
     <header class="research-page-header">
