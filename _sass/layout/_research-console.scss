@@ -814,6 +814,17 @@ html[lang="zh-Hans"] .publication-title {
 
   .console-main { grid-area: 2 / 1; }
 
+  .research-page-content .console-intro p {
+    text-align: justify;
+    text-align-last: left;
+
+    &:lang(en) {
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      hyphenate-limit-chars: 7 3 3;
+    }
+  }
+
   .console-tools {
     grid-area: 1 / 1;
     width: 100%;
