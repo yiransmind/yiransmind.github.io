@@ -164,10 +164,12 @@ html[lang="zh-Hans"] .research-console {
 
 .console-nav, .research-console .console-theme {
   width: 100%;
-  max-width: 10.75rem;
   margin-inline: auto;
 
-  html[lang="zh-Hans"] & { max-width: 8.5rem; }
+  @media screen and (min-width: 801px) {
+    max-width: 10.75rem;
+    html[lang="zh-Hans"] & { max-width: 8.5rem; }
+  }
 }
 
 .console-nav {
@@ -759,11 +761,15 @@ html[lang="zh-Hans"] .publication-title {
   }
 
   .research-console {
-    display: block;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     h1 { font-size: 2.24rem; }
   }
 
+  .console-main { grid-area: 2 / 1; }
+
   .console-tools {
+    grid-area: 1 / 1;
     width: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -773,13 +779,36 @@ html[lang="zh-Hans"] .publication-title {
     min-height: 66px;
     border-bottom: 1px solid var(--line);
     background: var(--rail);
-    .console-mobile-toggle { display: inline-flex; grid-area: 1 / 1; justify-self: start; }
-    .console-language { grid-area: 1 / 3; justify-self: end; }
-    button { min-height: 44px; }
-  }
 
-  .console-mobile-toggle[aria-expanded="true"] + .console-mobile-home {
-    visibility: hidden;
+    button { min-width: 44px; min-height: 44px; }
+
+    .console-mobile-toggle {
+      display: inline-flex;
+      grid-area: 1 / 1;
+      justify-self: start;
+      font-size: 1.2rem;
+
+      span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      &[aria-expanded="false"] .fa-xmark, &[aria-expanded="false"] .close-label,
+      &[aria-expanded="true"] .fa-bars, &[aria-expanded="true"] .menu-label { display: none; }
+    }
+
+    .console-language {
+      grid-area: 1 / 3;
+      justify-self: end;
+      justify-content: flex-end;
+      font-size: 0.94rem;
+      color: var(--accent);
+      i { display: none; }
+    }
   }
 
   .console-mobile-home {
@@ -788,21 +817,51 @@ html[lang="zh-Hans"] .publication-title {
     justify-self: center;
     align-items: center;
     gap: 9px;
+    min-height: 44px;
     font-size: 1.25rem;
     text-decoration: none;
     img { display: block; border-radius: 50%; object-fit: cover; }
   }
 
-  .console-sidebar { display: none; border: 0; }
-  .console-sidebar.is-open { display: block; background: transparent; }
-  .console-sidebar.is-open ~ .console-main { display: none; }
+  /* Overlay the reading column so opening navigation keeps the page in place. */
+  .console-sidebar, .console-identity { display: none; }
+  .console-sidebar.is-open {
+    display: block;
+    grid-area: 2 / 1;
+    align-self: start;
+    z-index: 3;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 24px rgba(0, 12, 24, 0.12);
+  }
+
+  html:has(.console-sidebar.is-open) { overflow: hidden; }
+  .console-sidebar.is-open ~ .console-main { opacity: 0.25; }
+
   .console-sidebar-inner {
-    max-width: 450px;
-    max-height: none;
+    max-width: 520px;
+    max-height: calc(100vh - 66px);
+    max-height: calc(100dvh - 66px);
+    overscroll-behavior: contain;
     margin: 0 auto;
-    padding: 26px var(--gutter);
+    padding: 12px var(--gutter) 10px;
     position: static;
   }
+
+  .console-nav {
+    margin-block: 0 6px;
+    gap: 2px;
+    padding-bottom: 10px;
+  }
+
+  .console-nav a, .research-console .console-theme {
+    min-height: 48px;
+    padding-inline: 14px;
+    font-size: 1.0625rem;
+    gap: 16px;
+  }
+
+  .research-console .console-theme { font-size: 0.96rem; }
 
   .research-page-header { padding-right: 0; margin-bottom: 20px; }
   .publication-row { gap: 14px; padding-block: 16px; }
