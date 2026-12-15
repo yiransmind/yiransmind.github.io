@@ -1,6 +1,6 @@
 
 <div class="publication-theme-groups">
-  <details class="publication-theme-group publication-year" open>
+  <details class="publication-theme-group publication-year">
   <summary class="publication-theme-heading" aria-controls="publications-2027-content">
     <span class="publication-year-title" id="publications-2027">2027</span>
   </summary>
@@ -18,7 +18,7 @@
   </div>
   </details>
 
-  <details class="publication-theme-group publication-year">
+  <details class="publication-theme-group publication-year" open>
   <summary class="publication-theme-heading" aria-controls="publications-2026-content">
     <span class="publication-year-title" id="publications-2026">2026</span>
   </summary>

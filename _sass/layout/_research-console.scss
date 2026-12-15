@@ -321,8 +321,73 @@ html[lang="zh-Hans"] .publication-title {
   p + p { margin-top: 5px; }
 }
 
-.publication-theme-groups { border-bottom: 1px solid var(--line); }
+.publication-years:not([hidden]) {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 6px;
+  background: var(--background);
+  border-bottom: 1px solid var(--line);
+
+  button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 5px;
+    padding: 15px 4px 13px;
+    border-bottom: 2px solid transparent;
+    font-size: 0.93rem;
+    line-height: 1.4;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--copy);
+
+    &:hover, &:focus-visible { color: var(--accent); }
+    &:focus-visible { outline-offset: -2px; }
+
+    &[aria-pressed="true"] {
+      color: var(--accent);
+      border-color: currentColor;
+      .publication-count { color: inherit; }
+    }
+  }
+}
+
+.publication-count {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.publication-theme-groups {
+  border-bottom: 1px solid var(--line);
+  summary, .publication-tags a { scroll-margin-top: 5rem; }
+}
+
+.publication-years:not([hidden]) + .publication-theme-groups > :first-child { border-top: 0; }
+.publication-year.single-year {
+  padding-top: 18px;
+  border-top: 0;
+  > summary { display: none; }
+}
+
+.page-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  min-height: 44px;
+  font-size: var(--meta-size);
+  text-decoration: none;
+  i { font-size: 0.8em; }
+  &:hover, &:focus-visible { text-decoration: underline; }
+}
+
 .publication-year { border-top: 1px solid var(--line); }
+.publication-year[hidden] { display: none; }
 .publication-theme-heading {
   display: flex;
   align-items: center;
@@ -511,6 +576,21 @@ html[lang="zh-Hans"] .publication-title {
   .publication-tags a { min-height: 40px; }
   .publication-tags { font-size: 0.84rem; }
   .console-profile-links { column-gap: 18px; }
+}
+
+@media screen and (max-width: 600px), screen and (min-width: 801px) and (max-width: 920px) {
+  .publication-years:not([hidden]) {
+    gap: 0;
+    button {
+      flex: 1 0 auto;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 9px 2px;
+      font-size: 0.9rem;
+    }
+    .publication-count { font-size: 0.78rem; }
+  }
 }
 
 @media screen and (max-width: 540px) {
