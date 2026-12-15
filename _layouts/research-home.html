@@ -9,7 +9,10 @@ layout: compress
   <head>
     <script>
       try {
-        if (localStorage.getItem('theme') === 'light') document.documentElement.removeAttribute('data-theme');
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || (saved !== 'dark' && matchMedia('(prefers-color-scheme: light)').matches)) {
+          document.documentElement.removeAttribute('data-theme');
+        }
       } catch { /* The default palette is available without storage. */ }
     </script>
     {% include head.html %}
