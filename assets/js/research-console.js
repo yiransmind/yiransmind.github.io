@@ -36,7 +36,8 @@
   if (!controls) return;
 
   const years = controls.querySelector('.publication-years');
-  const indexedOnly = controls.querySelector('.publication-index-toggle input');
+  const indexedOnly = controls.querySelector('input[name="index"]');
+  const authorOnly = controls.querySelector('input[name="author"]');
   const list = document.querySelector('.publication-theme-groups');
   const empty = document.querySelector('.publication-empty');
   const all = years.querySelector('button');
@@ -202,7 +203,13 @@
       });
 
       const doi = row.querySelector('a[href*="doi.org/"]').pathname.slice(1);
-      const authors = row.querySelector('.publication-authors').textContent;
+      const byline = row.querySelector('.publication-authors');
+      // The bold name identifies the site owner. Other authors can have asterisks too.
+      const ownName = byline.querySelector('strong');
+      const firstOrCorresponding = ownName && (
+        byline.textContent.trimStart().startsWith(ownName.textContent) ||
+        ownName.nextSibling?.textContent.trimStart().startsWith('*')
+      );
       const venue = row.querySelector('.publication-venue');
       const details = metadata[doi];
       if (details) {
@@ -211,9 +218,9 @@
           venue: venue.querySelector('em').textContent.trim()
         });
       }
-      const keywords = [paper.textContent, authors, venue.textContent, doi];
+      const keywords = [paper.textContent, byline.textContent, venue.textContent, doi];
       if (details) keywords.push(...details.authors);
-      return { row, indexed, paper, keywords };
+      return { row, indexed, firstOrCorresponding, paper, keywords };
     });
     return { group, year: title.textContent, button, count: addCount(button), papers };
   });
@@ -250,9 +257,10 @@
       const { group, button, count, papers } = entry;
       const inYear = !selected || selected === entry;
       let shown = 0;
-      papers.forEach(({ row, indexed, words }) => {
+      papers.forEach(({ row, indexed, firstOrCorresponding, words }) => {
         const found = terms.every(term => term === 'ai' ? words.includes(' ai ') : words.includes(term));
-        row.hidden = (indexedOnly.checked && !indexed) || !found;
+        row.hidden = (indexedOnly.checked && !indexed) ||
+          (authorOnly.checked && !firstOrCorresponding) || !found;
         if (!row.hidden) shown++;
       });
       allMatches += shown;
@@ -288,6 +296,7 @@
   const fallback = requested === 'all' ? null : groups.find(entry => entry.group.open);
   let selected = bookmarked || chosen || fallback || null;
   indexedOnly.checked = params.get('index') === 'ssci-sci';
+  authorOnly.checked = params.get('author') === 'first-or-corresponding';
   search.value = params.get('q') || '';
   if (!requested && search.value && !bookmarked) selected = null;
   let beforeSearch = selected;
@@ -313,6 +322,8 @@
     url.searchParams.set('year', selected ? selected.year : 'all');
     if (indexedOnly.checked) url.searchParams.set('index', 'ssci-sci');
     else url.searchParams.delete('index');
+    if (authorOnly.checked) url.searchParams.set('author', 'first-or-corresponding');
+    else url.searchParams.delete('author');
     if (search.value.trim()) url.searchParams.set('q', search.value.trim());
     else url.searchParams.delete('q');
     url.hash = '';
@@ -341,6 +352,7 @@
   });
   empty.querySelector('button').addEventListener('click', () => {
     indexedOnly.checked = false;
+    authorOnly.checked = false;
     search.value = '';
     searching = false;
     update(null, true);
@@ -352,4 +364,5 @@
   all.addEventListener('click', () => update(null));
   groups.forEach(entry => entry.button.addEventListener('click', () => update(entry)));
   indexedOnly.addEventListener('change', () => update(selected));
+  authorOnly.addEventListener('change', () => update(selected));
 }());

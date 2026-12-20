@@ -499,9 +499,7 @@ html[lang="zh-Hans"] .publication-title {
   position: sticky;
   top: 0;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 24px;
+  container: filters / inline-size;
   background: var(--background);
   border-bottom: 1px solid var(--line);
 }
@@ -514,16 +512,14 @@ html[lang="zh-Hans"] .publication-title {
 }
 
 .publication-index-options {
-  padding-left: 24px;
-  border-left: 1px solid var(--line);
+  justify-content: space-between;
+  column-gap: 24px;
+  border-top: 1px solid var(--line);
 }
 
 .publication-result-count {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+  margin-right: auto;
+  font-size: 0.82rem;
   white-space: nowrap;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -534,11 +530,14 @@ html[lang="zh-Hans"] .publication-title {
   gap: 10px;
   margin: 0;
   font-weight: 500;
-  white-space: nowrap;
+  text-wrap: balance;
   color: var(--copy);
   cursor: pointer;
 
+  &:first-of-type { white-space: nowrap; }
+
   input {
+    flex: none;
     appearance: none;
     -webkit-appearance: none;
     box-sizing: border-box;
@@ -567,6 +566,23 @@ html[lang="zh-Hans"] .publication-title {
   }
 }
 
+/* The year tabs already show the counts. Keep the live status for screen readers. */
+@container filters (max-width: 32rem) {
+  .publication-result-count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .publication-index-options { column-gap: 12px; }
+  .publication-index-toggle { gap: 6px; }
+}
+
+@container filters (max-width: 21rem) {
+  .publication-index-toggle { font-size: 0.875rem; }
+}
+
 @media (forced-colors: active) {
   .publication-index-toggle input {
     appearance: auto;
@@ -577,7 +593,6 @@ html[lang="zh-Hans"] .publication-title {
 .publication-year-select { display: none; }
 
 .publication-years {
-  flex: 1;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -615,7 +630,7 @@ html[lang="zh-Hans"] .publication-title {
 
 .publication-theme-groups {
   border-bottom: 1px solid var(--line);
-  summary, .publication-tags a, .publication-tags button { scroll-margin-top: 5rem; }
+  summary, .publication-tags a, .publication-tags button { scroll-margin-top: 7.5rem; }
 }
 
 .publication-filters:not([hidden]) + .publication-theme-groups .publication-year { border-top: 0; }
@@ -915,38 +930,13 @@ html[lang="zh-Hans"] .publication-title {
   .research-page-header { padding-right: 0; margin-bottom: 20px; }
   .publication-years .publication-count { font-size: 0.875rem; }
   .publication-search input { height: auto; min-height: 44px; }
-  .publication-index-options { flex-wrap: wrap; column-gap: 12px; }
-  .publication-index-toggle {
-    white-space: normal;
-    input { flex: none; }
-  }
   .publication-row { gap: 14px; padding-block: 18px; }
   .publication-tags a, .publication-tags button { min-height: 44px; }
   .publication-tags { font-size: 0.84rem; }
   .console-profile-links { column-gap: 18px; }
 }
 
-@media screen and (max-width: 750px), screen and (min-width: 801px) and (max-width: 1080px) {
-  .publication-filters:not([hidden]) { display: block; }
-  .publication-index-options {
-    justify-content: space-between;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-    padding-left: 0;
-  }
-  .publication-result-count {
-    position: static;
-    width: auto;
-    height: auto;
-    clip-path: none;
-    font-size: 0.82rem;
-  }
-  .publication-theme-groups {
-    summary, .publication-tags a, .publication-tags button { scroll-margin-top: 7.5rem; }
-  }
-}
-
-@media screen and (max-width: 600px), screen and (min-width: 801px) and (max-width: 920px) {
+@container filters (max-width: 34rem) {
   .publication-years {
     gap: 0;
     button {
@@ -1010,9 +1000,9 @@ html[lang="zh-Hans"] .publication-title {
 
   .publication-index-options {
     border: 0;
-    padding: 0;
     margin-top: 4px;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: stretch;
   }
   .publication-index-toggle { justify-content: space-between; }
   .publication-theme-groups {
@@ -1029,7 +1019,6 @@ html[lang="zh-Hans"] .publication-title {
     padding-inline: 8px;
     overflow-wrap: anywhere;
   }
-  .publication-index-toggle { width: 100%; }
   .publication-row { grid-template-columns: 1fr; gap: 4px; }
   .publication-note a, .education-entry .education-dates, .education-entry .education-location { white-space: normal; }
   .citation-dialog .citation-actions {

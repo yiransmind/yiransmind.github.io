@@ -24,8 +24,12 @@ permalink: /publications/
       <span data-zh="显示">Showing</span> <span class="result-matches"></span> <span data-zh="/">of</span> <span class="result-total"></span>
     </span>
     <label class="publication-index-toggle">
-      <span data-zh="仅显示 SSCI/SCI">SSCI/SCI only</span>
-      <input type="checkbox" role="switch" autocomplete="off" />
+      <span>SSCI/SCI</span>
+      <input type="checkbox" name="index" role="switch" autocomplete="off" />
+    </label>
+    <label class="publication-index-toggle">
+      <span data-zh="第一作者或通讯作者">First or corresponding author</span>
+      <input type="checkbox" name="author" role="switch" autocomplete="off" />
     </label>
   </div>
 </div>
