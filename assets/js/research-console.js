@@ -272,7 +272,6 @@
       button.setAttribute('aria-pressed', String(selected === entry));
       group.hidden = !inYear || !shown;
       group.open = !group.hidden;
-      group.classList.toggle('single-year', selected === entry);
     });
     allCount.textContent = '(' + allMatches + ')';
     syncYearSelect();

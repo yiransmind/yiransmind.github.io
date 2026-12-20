@@ -633,12 +633,15 @@ html[lang="zh-Hans"] .publication-title {
   summary, .publication-tags a, .publication-tags button { scroll-margin-top: 7.5rem; }
 }
 
-.publication-filters:not([hidden]) + .publication-theme-groups .publication-year { border-top: 0; }
 .publication-year:not([hidden]) ~ .publication-year { margin-top: 8px; }
-.publication-year.single-year {
+
+/* Keep the collapsible years available until the interactive filters are ready. */
+.publication-filters:not([hidden]) + .publication-theme-groups .publication-year {
+  margin-top: 0;
   padding-top: var(--entry-gap);
   border-top: 0;
   > summary { display: none; }
+  &:not([hidden]) ~ .publication-year { border-top: 1px solid var(--line); }
 }
 
 .page-top-link {
