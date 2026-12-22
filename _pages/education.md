@@ -7,7 +7,7 @@ permalink: /education/
 <div class="education-list">
   <section class="education-entry">
     <h2>University of Cambridge</h2>
-    <p class="education-dates">2025–2028</p>
+    <p class="education-dates" data-zh="在读 · 2025–2028">2025–2028</p>
     <p class="education-degree">Doctor of Philosophy in Education</p>
     <p class="education-location">Cambridge, UK</p>
     <p class="education-supervisor">Supervisor: Phung Dao, PhD</p>
