@@ -8,8 +8,8 @@ redirect_from:
 ---
 
 <div class="console-intro">
-  <p data-zh="杜一冉是剑桥大学博士研究生，获哈佛大学硕士学位。他的研究方向包括人工智能在教育中的应用、人与人工智能的交互、信息系统和认知心理学。">Yiran Du is a PhD student at the University of Cambridge and holds a master’s degree from Harvard University. His research focuses on AI in education, human–AI interaction, information systems, and cognitive psychology.</p>
-  <p><span data-zh="他的研究成果发表于《">His work has appeared in </span><em>Educational Psychology Review</em><span data-zh="》《">, </span><em>International Journal of STEM Education</em><span data-zh="》和《">, and </span><em>Telematics and Informatics</em><span data-zh="》等期刊。他还经常为多个学科的期刊审稿。">, among others. He also reviews extensively for journals across multiple disciplines.</span></p>
+  <p data-zh="杜一冉是剑桥大学博士研究生，获哈佛大学硕士学位。他的研究方向包括人工智能教育、人机交互、信息系统和认知心理学。">Yiran Du is a PhD student at the University of Cambridge and holds a master’s degree from Harvard University. His research focuses on AI in education, human–AI interaction, information systems, and cognitive psychology.</p>
+  <p><span data-zh="他的研究成果发表于多本有影响力的期刊，包括《">His work has appeared in many influential journals, including </span><em>Educational Psychology Review</em><span data-zh="》《">, </span><em>International Journal of STEM Education</em><span data-zh="》《">, </span><em>Telematics and Informatics</em><span data-zh="》和《">, and </span><em>Brain and Language</em><span data-zh="》。">.</span></p>
 </div>
 
 <nav class="console-profile-links" aria-label="Academic profiles">
