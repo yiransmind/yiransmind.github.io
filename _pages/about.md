@@ -8,7 +8,7 @@ redirect_from:
 ---
 
 <div class="console-intro">
-  <p><span data-zh="杜一冉是剑桥大学博士研究生，获哈佛大学硕士学位。他的研究方向包括人工智能教育、人机交互、信息系统和认知心理学。他的研究成果发表于多本有影响力的期刊，包括《">Yiran Du is a PhD student at the University of Cambridge and holds a master’s degree from Harvard University. His research focuses on AI in education, human–AI interaction, information systems, and cognitive psychology. His work has appeared in many influential journals, including </span><em>Educational Psychology Review</em><span data-zh="》《">, </span><em>International Journal of STEM Education</em><span data-zh="》《">, </span><em>Telematics and Informatics</em><span data-zh="》和《">, and </span><em>Brain and Language</em><span data-zh="》。">.</span></p>
+  <p><span data-zh="杜一冉现为剑桥大学教育学博士生，曾获哈佛大学硕士学位。研究方向包括人工智能在教育中的应用、人机交互、信息系统和认知心理学。研究成果发表于《">Yiran Du is a PhD student at the University of Cambridge and holds a master’s degree from Harvard University. His research focuses on AI in education, human–AI interaction, information systems, and cognitive psychology. His work has appeared in many influential journals, including </span><em>Educational Psychology Review</em><span data-zh="》《">, </span><em>International Journal of STEM Education</em><span data-zh="》《">, </span><em>Telematics and Informatics</em><span data-zh="》和《">, and </span><em>Brain and Language</em><span data-zh="》等知名学术期刊。">.</span></p>
 </div>
 
 <nav class="console-profile-links" aria-label="Academic profiles">
@@ -74,7 +74,7 @@ redirect_from:
     </a>
     <a class="publication-row" href="/files/publications/irony-eeg-erp-review.pdf">
       <span class="publication-copy">
-        <span class="publication-title" data-zh="大脑理解反语的时间进程：脑电图与事件相关电位研究的系统综述">The time course of irony comprehension in the brain: A systematic review of EEG and ERP evidence</span>
+        <span class="publication-title">The time course of irony comprehension in the brain: A systematic review of EEG and ERP evidence</span>
         <small lang="en">Brain and Language&nbsp;·&nbsp;2027</small>
       </span>
       <span class="publication-pdf"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</span>

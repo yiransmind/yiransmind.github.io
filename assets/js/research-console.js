@@ -155,11 +155,11 @@
       } else {
         await navigator.clipboard.writeText(text);
       }
-      feedback.textContent = zh ? '已复制 APA 引用。' : 'APA citation copied.';
+      feedback.textContent = zh ? '已复制 APA 格式引文。' : 'APA citation copied.';
     } catch {
       preview.focus();
       window.getSelection().selectAllChildren(preview);
-      feedback.textContent = zh ? '已选中引用，请手动复制。' : 'Citation selected. Use your device’s Copy command.';
+      feedback.textContent = zh ? '已选中引文，请手动复制。' : 'Citation selected. Use your device’s Copy command.';
     }
   });
 

@@ -5,8 +5,8 @@ permalink: /publications/
 ---
 
 <div class="publication-note">
-  <p data-zh="粗体标出我的署名，星号（*）表示通讯作者。">My name appears in bold. An asterisk (*) marks the corresponding author.</p>
-  <p><span data-zh="大部分论文可直接下载。如需其他论文的全文，请通过">Most papers are open access. If a PDF is unavailable, request a copy by </span><a href="mailto:yd392@cam.ac.uk" data-zh="电子邮件">email</a><span data-zh="或 "> or via </span><a href="https://www.researchgate.net/profile/Yiran-Du-4">ResearchGate</a><span data-zh=" 与我联系。">.</span></p>
+  <p data-zh="我的姓名以粗体标示，星号（*）表示通讯作者。">My name appears in bold. An asterisk (*) marks the corresponding author.</p>
+  <p><span data-zh="大部分论文可免费下载。如未提供 PDF，可通过">Most papers are open access. If a PDF is unavailable, request a copy by </span><a href="mailto:yd392@cam.ac.uk" data-zh="邮件">email</a><span data-zh="或 "> or via </span><a href="https://www.researchgate.net/profile/Yiran-Du-4">ResearchGate</a><span data-zh=" 向我索取全文。">.</span></p>
 </div>
 
 <div class="publication-search" role="search" hidden>
@@ -38,19 +38,19 @@ permalink: /publications/
 
 <div class="publication-empty" hidden>
   <span data-zh="未找到符合条件的论文。">No matching publications.</span>
-  <button type="button" data-zh="清除筛选">Clear filters</button>
+  <button type="button" data-zh="重置筛选条件">Clear filters</button>
 </div>
 
 <script type="application/json" id="citation-data">{{ site.data.citations | jsonify }}</script>
 <dialog class="citation-dialog" aria-labelledby="citation-heading">
   <div class="citation-header">
-    <h2 id="citation-heading" data-zh="引用论文">Cite this work</h2>
+    <h2 id="citation-heading" data-zh="引用本文">Cite this work</h2>
     <button type="button" aria-label="Close citation" autofocus><i class="fas fa-times" aria-hidden="true"></i></button>
   </div>
   <div class="citation-style" data-zh="APA 第 7 版">APA 7th edition</div>
   <p class="citation-text" lang="en" tabindex="0"></p>
   <div class="citation-actions">
-    <button type="button" data-zh="复制 APA 引用">Copy APA</button>
+    <button type="button" data-zh="复制 APA 格式引文">Copy APA</button>
     <a download data-zh="下载 BibTeX">Download BibTeX</a>
   </div>
   <div class="citation-feedback" role="status" aria-live="polite"></div>
