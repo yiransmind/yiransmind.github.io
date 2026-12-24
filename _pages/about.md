@@ -8,8 +8,10 @@ redirect_from:
 ---
 
 <div class="console-intro">
-  <p data-zh="杜一冉是剑桥大学博士研究生，获哈佛大学硕士学位。他的研究方向包括人工智能教育、人机交互、信息系统和认知心理学。他的研究成果发表于多本有影响力的期刊，包括《Educational Psychology Review》《International Journal of STEM Education》《Telematics and Informatics》和《Brain and Language》。">Yiran Du is a PhD student at the University of Cambridge and holds a master’s degree from Harvard University. His research focuses on AI in education, human–AI interaction, information systems, and cognitive psychology. His work has appeared in many influential journals, including <em>Educational Psychology Review</em>, <em>International Journal of STEM Education</em>, <em>Telematics and Informatics</em>, and <em>Brain and Language</em>.</p>
-</div> aria-label="Academic profiles">
+  <p><span data-zh="杜一冉是剑桥大学博士研究生，获哈佛大学硕士学位。他的研究方向包括人工智能教育、人机交互、信息系统和认知心理学。他的研究成果发表于多本有影响力的期刊，包括《">Yiran Du is a PhD student at the University of Cambridge and holds a master’s degree from Harvard University. His research focuses on AI in education, human–AI interaction, information systems, and cognitive psychology. His work has appeared in many influential journals, including </span><em>Educational Psychology Review</em><span data-zh="》《">, </span><em>International Journal of STEM Education</em><span data-zh="》《">, </span><em>Telematics and Informatics</em><span data-zh="》和《">, and </span><em>Brain and Language</em><span data-zh="》。">.</span></p>
+</div>
+
+<nav class="console-profile-links" aria-label="Academic profiles">
   <a
     href="https://scholar.google.com/citations?user=k0KssJUAAAAJ&hl=en"
     target="_blank"
@@ -72,7 +74,7 @@ redirect_from:
     </a>
     <a class="publication-row" href="/files/publications/irony-eeg-erp-review.pdf">
       <span class="publication-copy">
-        <span class="publication-title">The time course of irony comprehension in the brain: A systematic review of EEG and ERP evidence</span>
+        <span class="publication-title" data-zh="大脑理解反语的时间进程：脑电图与事件相关电位研究的系统综述">The time course of irony comprehension in the brain: A systematic review of EEG and ERP evidence</span>
         <small lang="en">Brain and Language&nbsp;·&nbsp;2027</small>
       </span>
       <span class="publication-pdf"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</span>
