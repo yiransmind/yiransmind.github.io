@@ -9,10 +9,22 @@ permalink: /publications/
   <p><span data-zh="大部分论文可免费下载。如未提供 PDF，可通过">Most papers are open access. If a PDF is unavailable, request a copy by </span><a href="mailto:yd392@cam.ac.uk" data-zh="邮件">email</a><span data-zh="或 "> or via </span><a href="https://www.researchgate.net/profile/Yiran-Du-4">ResearchGate</a><span data-zh=" 向我索取全文。">.</span></p>
 </div>
 
-<div class="publication-search" role="search" hidden>
-  <i class="fas fa-search" aria-hidden="true"></i>
-  <input type="search" aria-label="Search publications" placeholder="Title, author, journal or DOI" autocomplete="off" />
-  <button type="button" aria-label="Clear search" hidden><i class="fas fa-times" aria-hidden="true"></i></button>
+<div class="publication-tools" hidden>
+  <div class="publication-search" role="search">
+    <i class="fas fa-search" aria-hidden="true"></i>
+    <input type="search" aria-label="Search publications" placeholder="Title, author, journal or DOI" autocomplete="off" />
+    <button type="button" aria-label="Clear search" hidden><i class="fas fa-times" aria-hidden="true"></i></button>
+  </div>
+  <div class="publication-topic">
+    <select name="topic" aria-label="Filter publications by topic" autocomplete="off">
+      <option value="" data-zh="全部研究方向">All topics</option>
+      <option value="ai-in-education" data-zh="人工智能在教育中的应用">AI in education</option>
+      <option value="human-ai-interaction" data-zh="人机交互">Human–AI interaction</option>
+      <option value="information-systems" data-zh="信息系统">Information systems</option>
+      <option value="cognitive-psychology" data-zh="认知心理学">Cognitive psychology</option>
+    </select>
+    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+  </div>
 </div>
 
 <div class="publication-filters" hidden>

@@ -163,7 +163,9 @@
     }
   });
 
-  const searchBox = document.querySelector('.publication-search');
+  const tools = document.querySelector('.publication-tools');
+  const topic = tools.querySelector('select[name="topic"]');
+  const searchBox = tools.querySelector('.publication-search');
   const search = searchBox.querySelector('input');
   const clear = searchBox.querySelector('button');
 
@@ -220,7 +222,7 @@
       }
       const keywords = [paper.textContent, byline.textContent, venue.textContent, doi];
       if (details) keywords.push(...details.authors);
-      return { row, indexed, firstOrCorresponding, paper, keywords };
+      return { row, indexed, firstOrCorresponding, paper, keywords, topics: details?.topics || [] };
     });
     return { group, year: title.textContent, button, count: addCount(button), papers };
   });
@@ -249,6 +251,8 @@
   function applyFilters() {
     const terms = normalize(search.value.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '')).split(' ').filter(Boolean);
     clear.hidden = !search.value;
+    const subject = topic.value;
+    topic.classList.toggle('is-filtered', Boolean(subject));
     let total = 0;
     let matches = 0;
     let allMatches = 0;
@@ -257,9 +261,10 @@
       const { group, button, count, papers } = entry;
       const inYear = !selected || selected === entry;
       let shown = 0;
-      papers.forEach(({ row, indexed, firstOrCorresponding, words }) => {
+      papers.forEach(({ row, indexed, firstOrCorresponding, words, topics }) => {
         const found = terms.every(term => term === 'ai' ? words.includes(' ai ') : words.includes(term));
-        row.hidden = (indexedOnly.checked && !indexed) ||
+        row.hidden = (subject && !topics.includes(subject)) ||
+          (indexedOnly.checked && !indexed) ||
           (authorOnly.checked && !firstOrCorresponding) || !found;
         if (!row.hidden) shown++;
       });
@@ -297,7 +302,8 @@
   indexedOnly.checked = params.get('index') === 'ssci-sci';
   authorOnly.checked = params.get('author') === 'first-or-corresponding';
   search.value = params.get('q') || '';
-  let beforeSearch = selected;
+  topic.value = params.get('topic') || '';
+  if (topic.selectedIndex < 0) topic.selectedIndex = 0;
 
   // The language script registers both titles before DOMContentLoaded.
   document.addEventListener('DOMContentLoaded', () => {
@@ -308,7 +314,7 @@
     }));
     applyFilters();
     controls.hidden = false;
-    searchBox.hidden = false;
+    tools.hidden = false;
     if (bookmarked) scrollToResults();
   });
 
@@ -318,6 +324,8 @@
     applyFilters();
     const url = new URL(location.href);
     url.searchParams.set('year', selected ? selected.year : 'all');
+    if (topic.value) url.searchParams.set('topic', topic.value);
+    else url.searchParams.delete('topic');
     if (indexedOnly.checked) url.searchParams.set('index', 'ssci-sci');
     else url.searchParams.delete('index');
     if (authorOnly.checked) url.searchParams.set('author', 'first-or-corresponding');
@@ -329,14 +337,9 @@
     if (scrolled) scrollToResults();
   }
 
-  let searching = Boolean(search.value.trim());
+  // Search within the chosen year and topic, including when the query is cleared.
   function searchPapers() {
-    const hasText = Boolean(search.value.trim());
-    // Start with the entire archive. Readers can then narrow the results by year.
-    if (hasText && !searching) beforeSearch = selected;
-    const scope = hasText === searching ? selected : (hasText ? null : beforeSearch);
-    searching = hasText;
-    update(scope, true);
+    update(selected, true);
   }
 
   search.addEventListener('input', event => {
@@ -352,10 +355,11 @@
     indexedOnly.checked = false;
     authorOnly.checked = false;
     search.value = '';
-    searching = false;
+    topic.value = '';
     update(null, true);
     search.focus();
   });
+  topic.addEventListener('change', () => update(selected));
   yearSelect.addEventListener('change', () => {
     update(groups.find(entry => entry.year === yearSelect.value) || null);
   });
