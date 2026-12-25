@@ -31,7 +31,7 @@ permalink: /publications/
       <option value="experimental" data-zh="实验研究">Experimental</option>
       <option value="observational" data-zh="观察性研究">Observational</option>
       <option value="conceptual" data-zh="概念研究">Conceptual</option>
-      <option value="systematic-review" data-zh="系统综述">Systematic reviews</option>
+      <option value="systematic-review" data-zh="综述">Reviews</option>
     </select>
     <i class="fas fa-chevron-down" aria-hidden="true"></i>
   </div>
