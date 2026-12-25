@@ -123,3 +123,9 @@ metacognition-meta-analysis.pdf
 Yijia Yuan and Yiran Du (2026), Educational Psychology Review, 38, 130.
 Source: https://doi.org/10.1007/s10648-026-10227-3
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+epistemic-dependence-ai-assisted-assessment.pdf
+Yiran Du (2027). Epistemic dependence in AI-assisted assessment: A multilevel framework. Emerging Educational Technologies, 2, 270202.
+Source: https://doi.org/10.65553/EET.270202
+CC BY-NC 4.0: https://creativecommons.org/licenses/by-nc/4.0/
+© 2027 Yiran Du

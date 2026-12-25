@@ -6,6 +6,11 @@
   </summary>
   <div class="publication-year-content" id="publications-2027-content" markdown="1">
 
+  - <span class="publication-title" markdown="1">Epistemic dependence in AI-assisted assessment: A multilevel framework</span>
+    <span class="publication-authors" markdown="1">**Du, Y.**\* (2027)</span>
+    <span class="publication-venue" markdown="1">*Emerging Educational Technologies*</span>
+    <span class="publication-tags" markdown="1">[DOI](https://doi.org/10.65553/EET.270202) [PDF](/files/publications/epistemic-dependence-ai-assisted-assessment.pdf)</span>
+
   - <span class="publication-title" markdown="1">Resting EEG as a condition-dependent ageing phenotype</span>
     <span class="publication-authors" markdown="1">**Du, Y.**\* (2027)</span>
     <span class="publication-venue" markdown="1">*Neurobiology of Aging*</span>
