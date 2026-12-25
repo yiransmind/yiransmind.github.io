@@ -124,6 +124,11 @@
     <span class="publication-venue" markdown="1">*Assessment & Evaluation in Higher Education*</span>
     <span class="publication-tags" markdown="1"><span>SSCI</span> <span>IF 6.9</span> [DOI](https://doi.org/10.1080/02602938.2026.2732250) [PDF](/files/publications/epistemic-dependence-higher-education.pdf)</span>
 
+  - <span class="publication-title" markdown="1">To correct or to be corrected? EFL learners’ speaking engagement across two AI-assisted speaking conditions</span>
+    <span class="publication-authors" markdown="1">Fan, L.\*, & **Du, Y.** (2026)</span>
+    <span class="publication-venue" markdown="1">*Interactive Learning Environments*</span>
+    <span class="publication-tags" markdown="1"><span>SSCI</span> <span>IF 6.7</span> [DOI](https://doi.org/10.1080/10494820.2026.2777775)</span>
+
   - <span class="publication-title" markdown="1">A sequential explanatory mixed-methods study on the acceptance of a social robot for EFL speaking practice among Chinese primary school students: Insights from the Computers Are Social Actors (CASA) paradigm</span>
     <span class="publication-authors" markdown="1">Li, J., He, H., Wang, C., Zou, B., & **Du, Y.**\* (2026)</span>
     <span class="publication-venue" markdown="1">*International Review of Applied Linguistics in Language Teaching*</span>

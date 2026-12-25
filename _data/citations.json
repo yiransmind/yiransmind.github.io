@@ -21,6 +21,7 @@
   "10.1002/jcal.70174": {"authors": ["Du, Yiran", "Tang, Mi", "Jia, Kunjie", "Wang, Chenghao", "Zou, Bin"], "volume": "42", "issue": "1", "article": "e70174", "topics": ["ai-in-education", "human-ai-interaction", "information-systems"], "studyType": "observational"},
   "10.1007/s00146-026-03294-1": {"authors": ["Du, Yiran", "Yuan, Yijia"], "volume": "41", "issue": "11", "pages": "11027-11037", "topics": ["ai-in-education", "human-ai-interaction", "cognitive-psychology"], "studyType": "conceptual"},
   "10.1080/02602938.2026.2732250": {"authors": ["Du, Yiran", "Yuan, Yijia"], "online": true, "topics": ["ai-in-education", "human-ai-interaction", "cognitive-psychology"], "studyType": "conceptual"},
+  "10.1080/10494820.2026.2777775": {"authors": ["Fan, Liangjie", "Du, Yiran"], "online": true, "topics": ["ai-in-education", "human-ai-interaction"], "studyType": "experimental"},
   "10.1515/iral-2026-0092": {"authors": ["Li, Jinlong", "He, Huimin", "Wang, Chenghao", "Zou, Bin", "Du, Yiran"], "online": true, "topics": ["ai-in-education", "human-ai-interaction", "information-systems"], "studyType": "observational"},
   "10.1111/ijal.70204": {"authors": ["Tang, Mi", "Jia, Kunjie", "He, Huimin", "Wang, Chenghao", "Zou, Bin", "Du, Yiran"], "online": true, "topics": ["ai-in-education", "human-ai-interaction", "information-systems"], "studyType": "observational"},
   "10.1016/j.ijer.2026.102963": {"authors": ["Tang, Mi", "Lau, Kit-Ling", "Du, Yiran"], "volume": "137", "article": "102963", "topics": ["cognitive-psychology"], "studyType": "systematic-review"},
