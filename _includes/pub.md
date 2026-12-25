@@ -1,6 +1,6 @@
 
 <div class="publication-theme-groups">
-  <details class="publication-theme-group publication-year">
+  <details class="publication-theme-group publication-year" open>
   <summary class="publication-theme-heading" aria-controls="publications-2027-content">
     <span class="publication-year-title" id="publications-2027">2027</span>
   </summary>
@@ -167,7 +167,7 @@
   </div>
   </details>
 
-  <details class="publication-theme-group publication-year">
+  <details class="publication-theme-group publication-year" open>
   <summary class="publication-theme-heading" aria-controls="publications-2025-content">
     <span class="publication-year-title" id="publications-2025">2025</span>
   </summary>
@@ -191,7 +191,7 @@
   </div>
   </details>
 
-  <details class="publication-theme-group publication-year">
+  <details class="publication-theme-group publication-year" open>
   <summary class="publication-theme-heading" aria-controls="publications-2024-content">
     <span class="publication-year-title" id="publications-2024">2024</span>
   </summary>
@@ -225,7 +225,7 @@
   </div>
   </details>
 
-  <details class="publication-theme-group publication-year">
+  <details class="publication-theme-group publication-year" open>
   <summary class="publication-theme-heading" aria-controls="publications-2023-content">
     <span class="publication-year-title" id="publications-2023">2023</span>
   </summary>

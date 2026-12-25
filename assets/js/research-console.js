@@ -292,12 +292,11 @@
   const params = new URLSearchParams(location.search);
   const requested = params.get('year');
   const chosen = groups.find(entry => entry.year === requested);
-  const fallback = requested === 'all' ? null : groups.find(entry => entry.group.open);
-  let selected = bookmarked || chosen || fallback || null;
+  // Show all years unless a shared link or bookmark selects one.
+  let selected = bookmarked || chosen || null;
   indexedOnly.checked = params.get('index') === 'ssci-sci';
   authorOnly.checked = params.get('author') === 'first-or-corresponding';
   search.value = params.get('q') || '';
-  if (!requested && search.value && !bookmarked) selected = null;
   let beforeSearch = selected;
 
   // The language script registers both titles before DOMContentLoaded.
