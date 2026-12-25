@@ -15,13 +15,23 @@ permalink: /publications/
     <input type="search" aria-label="Search publications" placeholder="Title, author, journal or DOI" autocomplete="off" />
     <button type="button" aria-label="Clear search" hidden><i class="fas fa-times" aria-hidden="true"></i></button>
   </div>
-  <div class="publication-topic">
+  <div class="publication-dropdown">
     <select name="topic" aria-label="Filter publications by topic" autocomplete="off">
       <option value="" data-zh="全部研究方向">All topics</option>
       <option value="ai-in-education" data-zh="人工智能在教育中的应用">AI in education</option>
       <option value="human-ai-interaction" data-zh="人机交互">Human–AI interaction</option>
       <option value="information-systems" data-zh="信息系统">Information systems</option>
       <option value="cognitive-psychology" data-zh="认知心理学">Cognitive psychology</option>
+    </select>
+    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+  </div>
+  <div class="publication-dropdown publication-study-type">
+    <select name="type" aria-label="Filter publications by study type" autocomplete="off">
+      <option value="" data-zh="全部研究类型">All study types</option>
+      <option value="experimental" data-zh="实验研究">Experimental</option>
+      <option value="observational" data-zh="观察性研究">Observational</option>
+      <option value="conceptual" data-zh="概念研究">Conceptual</option>
+      <option value="systematic-review" data-zh="系统综述与元分析">Systematic reviews &amp; meta-analyses</option>
     </select>
     <i class="fas fa-chevron-down" aria-hidden="true"></i>
   </div>

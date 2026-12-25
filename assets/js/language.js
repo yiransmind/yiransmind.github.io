@@ -15,6 +15,7 @@
     'Close citation': '关闭引文窗口',
     'Filter publications by year': '按年份筛选',
     'Filter publications by topic': '按研究方向筛选论文',
+    'Filter publications by study type': '按研究类型筛选论文',
     'Academic Service': '学术服务',
     'Contact': '联系方式',
     'Switch theme': '切换主题',

@@ -165,6 +165,8 @@
 
   const tools = document.querySelector('.publication-tools');
   const topic = tools.querySelector('select[name="topic"]');
+  const studyTypeSelect = tools.querySelector('select[name="type"]');
+  const dropdowns = [topic, studyTypeSelect];
   const searchBox = tools.querySelector('.publication-search');
   const search = searchBox.querySelector('input');
   const clear = searchBox.querySelector('button');
@@ -222,7 +224,10 @@
       }
       const keywords = [paper.textContent, byline.textContent, venue.textContent, doi];
       if (details) keywords.push(...details.authors);
-      return { row, indexed, firstOrCorresponding, paper, keywords, topics: details?.topics || [] };
+      return {
+        row, indexed, firstOrCorresponding, paper, keywords,
+        topics: details?.topics || [], studyType: details?.studyType
+      };
     });
     return { group, year: title.textContent, button, count: addCount(button), papers };
   });
@@ -252,7 +257,8 @@
     const terms = normalize(search.value.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '')).split(' ').filter(Boolean);
     clear.hidden = !search.value;
     const subject = topic.value;
-    topic.classList.toggle('is-filtered', Boolean(subject));
+    const type = studyTypeSelect.value;
+    dropdowns.forEach(select => select.classList.toggle('is-filtered', Boolean(select.value)));
     let total = 0;
     let matches = 0;
     let allMatches = 0;
@@ -261,9 +267,10 @@
       const { group, button, count, papers } = entry;
       const inYear = !selected || selected === entry;
       let shown = 0;
-      papers.forEach(({ row, indexed, firstOrCorresponding, words, topics }) => {
+      papers.forEach(({ row, indexed, firstOrCorresponding, words, topics, studyType }) => {
         const found = terms.every(term => term === 'ai' ? words.includes(' ai ') : words.includes(term));
         row.hidden = (subject && !topics.includes(subject)) ||
+          (type && studyType !== type) ||
           (indexedOnly.checked && !indexed) ||
           (authorOnly.checked && !firstOrCorresponding) || !found;
         if (!row.hidden) shown++;
@@ -302,8 +309,10 @@
   indexedOnly.checked = params.get('index') === 'ssci-sci';
   authorOnly.checked = params.get('author') === 'first-or-corresponding';
   search.value = params.get('q') || '';
-  topic.value = params.get('topic') || '';
-  if (topic.selectedIndex < 0) topic.selectedIndex = 0;
+  dropdowns.forEach(select => {
+    select.value = params.get(select.name) || '';
+    if (select.selectedIndex < 0) select.selectedIndex = 0;
+  });
 
   // The language script registers both titles before DOMContentLoaded.
   document.addEventListener('DOMContentLoaded', () => {
@@ -324,8 +333,10 @@
     applyFilters();
     const url = new URL(location.href);
     url.searchParams.set('year', selected ? selected.year : 'all');
-    if (topic.value) url.searchParams.set('topic', topic.value);
-    else url.searchParams.delete('topic');
+    dropdowns.forEach(select => {
+      if (select.value) url.searchParams.set(select.name, select.value);
+      else url.searchParams.delete(select.name);
+    });
     if (indexedOnly.checked) url.searchParams.set('index', 'ssci-sci');
     else url.searchParams.delete('index');
     if (authorOnly.checked) url.searchParams.set('author', 'first-or-corresponding');
@@ -337,7 +348,7 @@
     if (scrolled) scrollToResults();
   }
 
-  // Search within the chosen year and topic, including when the query is cleared.
+  // Keep the selected filters when editing or clearing the search.
   function searchPapers() {
     update(selected, true);
   }
@@ -355,11 +366,11 @@
     indexedOnly.checked = false;
     authorOnly.checked = false;
     search.value = '';
-    topic.value = '';
+    dropdowns.forEach(select => { select.value = ''; });
     update(null, true);
     search.focus();
   });
-  topic.addEventListener('change', () => update(selected));
+  dropdowns.forEach(select => select.addEventListener('change', () => update(selected)));
   yearSelect.addEventListener('change', () => {
     update(groups.find(entry => entry.year === yearSelect.value) || null);
   });
