@@ -167,14 +167,6 @@
   const topic = tools.querySelector('select[name="topic"]');
   const studyTypeSelect = tools.querySelector('select[name="type"]');
   const dropdowns = [topic, studyTypeSelect];
-  const searchBox = tools.querySelector('.publication-search');
-  const search = searchBox.querySelector('input');
-  const clear = searchBox.querySelector('button');
-
-  function normalize(text) {
-    return text.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '')
-      .replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  }
 
   function addCount(button) {
     const count = document.createElement('span');
@@ -222,10 +214,8 @@
           venue: venue.querySelector('em').textContent.trim()
         });
       }
-      const keywords = [paper.textContent, byline.textContent, venue.textContent, doi];
-      if (details) keywords.push(...details.authors);
       return {
-        row, indexed, firstOrCorresponding, paper, keywords,
+        row, indexed, firstOrCorresponding,
         topics: details?.topics || [], studyType: details?.studyType
       };
     });
@@ -254,8 +244,6 @@
   });
 
   function applyFilters() {
-    const terms = normalize(search.value.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '')).split(' ').filter(Boolean);
-    clear.hidden = !search.value;
     const subject = topic.value;
     const type = studyTypeSelect.value;
     dropdowns.forEach(select => select.classList.toggle('is-filtered', Boolean(select.value)));
@@ -267,12 +255,11 @@
       const { group, button, count, papers } = entry;
       const inYear = !selected || selected === entry;
       let shown = 0;
-      papers.forEach(({ row, indexed, firstOrCorresponding, words, topics, studyType }) => {
-        const found = terms.every(term => term === 'ai' ? words.includes(' ai ') : words.includes(term));
+      papers.forEach(({ row, indexed, firstOrCorresponding, topics, studyType }) => {
         row.hidden = (subject && !topics.includes(subject)) ||
           (type && studyType !== type) ||
           (indexedOnly.checked && !indexed) ||
-          (authorOnly.checked && !firstOrCorresponding) || !found;
+          (authorOnly.checked && !firstOrCorresponding);
         if (!row.hidden) shown++;
       });
       allMatches += shown;
@@ -308,27 +295,20 @@
   let selected = bookmarked || chosen || null;
   indexedOnly.checked = params.get('index') === 'ssci-sci';
   authorOnly.checked = params.get('author') === 'first-or-corresponding';
-  search.value = params.get('q') || '';
   dropdowns.forEach(select => {
     select.value = params.get(select.name) || '';
     if (select.selectedIndex < 0) select.selectedIndex = 0;
   });
 
-  // The language script registers both titles before DOMContentLoaded.
   document.addEventListener('DOMContentLoaded', () => {
-    groups.forEach(({ papers }) => papers.forEach(item => {
-      const words = normalize(item.keywords.concat(item.paper.dataset.zhTitle || '').join(' '));
-      const ai = /\bai\b|artificial intelligence|人工智能/.test(words);
-      item.words = ' ' + words + (ai ? ' ai artificial intelligence 人工智能 ' : ' ');
-    }));
     applyFilters();
     controls.hidden = false;
     tools.hidden = false;
     if (bookmarked) scrollToResults();
   });
 
-  function update(entry, fromSearch = false) {
-    const scrolled = !fromSearch && controls.getBoundingClientRect().top <= 1;
+  function update(entry) {
+    const scrolled = controls.getBoundingClientRect().top <= 1;
     selected = entry;
     applyFilters();
     const url = new URL(location.href);
@@ -341,34 +321,18 @@
     else url.searchParams.delete('index');
     if (authorOnly.checked) url.searchParams.set('author', 'first-or-corresponding');
     else url.searchParams.delete('author');
-    if (search.value.trim()) url.searchParams.set('q', search.value.trim());
-    else url.searchParams.delete('q');
+    url.searchParams.delete('q'); // Discard obsolete search terms from old links.
     url.hash = '';
     history.replaceState(history.state, '', url);
     if (scrolled) scrollToResults();
   }
 
-  // Keep the selected filters when editing or clearing the search.
-  function searchPapers() {
-    update(selected, true);
-  }
-
-  search.addEventListener('input', event => {
-    if (!event.isComposing) searchPapers();
-  });
-  search.addEventListener('compositionend', searchPapers);
-  clear.addEventListener('click', () => {
-    search.value = '';
-    searchPapers();
-    search.focus();
-  });
   empty.querySelector('button').addEventListener('click', () => {
     indexedOnly.checked = false;
     authorOnly.checked = false;
-    search.value = '';
     dropdowns.forEach(select => { select.value = ''; });
-    update(null, true);
-    search.focus();
+    update(null);
+    topic.focus();
   });
   dropdowns.forEach(select => select.addEventListener('change', () => update(selected)));
   yearSelect.addEventListener('change', () => {

@@ -10,11 +10,6 @@ permalink: /publications/
 </div>
 
 <div class="publication-tools" hidden>
-  <div class="publication-search" role="search">
-    <i class="fas fa-search" aria-hidden="true"></i>
-    <input type="search" aria-label="Search publications" placeholder="Title, author, journal or DOI" autocomplete="off" />
-    <button type="button" aria-label="Clear search" hidden><i class="fas fa-times" aria-hidden="true"></i></button>
-  </div>
   <div class="publication-dropdown">
     <select name="topic" aria-label="Filter publications by topic" autocomplete="off">
       <option value="" data-zh="全部研究方向">All topics</option>
@@ -25,7 +20,7 @@ permalink: /publications/
     </select>
     <i class="fas fa-chevron-down" aria-hidden="true"></i>
   </div>
-  <div class="publication-dropdown publication-study-type">
+  <div class="publication-dropdown">
     <select name="type" aria-label="Filter publications by study type" autocomplete="off">
       <option value="" data-zh="全部研究类型">All study types</option>
       <option value="experimental" data-zh="实验研究">Experimental</option>

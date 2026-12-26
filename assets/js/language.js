@@ -10,8 +10,6 @@
     'Biography': '个人简介',
     'Education': '教育经历',
     'Publications': '学术论文',
-    'Search publications': '搜索论文',
-    'Clear search': '清空搜索框',
     'Close citation': '关闭引文窗口',
     'Filter publications by year': '按年份筛选',
     'Filter publications by topic': '按研究方向筛选论文',
@@ -135,10 +133,7 @@
   root.querySelectorAll('.publication-year-content .publication-title').forEach(title => {
     const link = title.closest('li').querySelector('a[href*="doi.org/"]');
     const chineseTitle = link && titles[link.pathname.slice(1)];
-    if (chineseTitle) {
-      title.dataset.zhTitle = chineseTitle;
-      translate(title, 'textContent', chineseTitle);
-    }
+    translate(title, 'textContent', chineseTitle);
   });
   root.querySelectorAll('.publication-copy .publication-title').forEach(title => {
     const file = title.closest('a').pathname.split('/').pop().replace(/\.pdf$/, '');
@@ -150,20 +145,6 @@
     const zh = labels[original] || original.replace('Google Scholar', '谷歌学术').replace(' (opens in a new tab)', '（在新标签页打开）');
     if (zh !== original) updates.push(active => element.setAttribute(attribute, active ? zh : original));
   });
-  const search = root.querySelector('.publication-search input');
-  if (search) {
-    const fullHint = search.placeholder;
-    const yearSelect = root.querySelector('.publication-year-select');
-    function updateHint() {
-      const chinese = document.documentElement.lang === 'zh-Hans';
-      const compact = yearSelect && yearSelect.offsetWidth > 0;
-      search.placeholder = compact
-        ? (chinese ? '搜索论文' : 'Search')
-        : (chinese ? '输入中英文题名、作者、期刊或 DOI' : fullHint);
-    }
-    updates.push(updateHint);
-    if (yearSelect && 'ResizeObserver' in window) new ResizeObserver(updateHint).observe(yearSelect);
-  }
 
   const heading = root.querySelector('.research-page-header h1');
   const pageTitle = heading ? labels[heading.textContent.trim()] : labels.Home;
