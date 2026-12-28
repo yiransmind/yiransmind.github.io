@@ -269,6 +269,14 @@ html[lang="zh-Hans"] .research-console {
   overflow-wrap: anywhere;
 }
 
+.console-footer {
+  margin-top: var(--section-gap);
+  color: var(--muted);
+  font-size: var(--meta-size);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
 .research-page-header {
   padding-right: 6.25rem;
   padding-bottom: clamp(14px, 1.35vw, 20px);
