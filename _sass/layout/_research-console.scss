@@ -270,11 +270,29 @@ html[lang="zh-Hans"] .research-console {
 }
 
 .console-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em 1.4em;
+  overflow: hidden;
   margin-top: var(--section-gap);
   color: var(--muted);
   font-size: var(--meta-size);
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
+}
+
+.console-views {
+  position: relative;
+  white-space: nowrap;
+
+  // Place the divider in the gap, outside the visible area when this wraps.
+  &::before {
+    content: "·";
+    position: absolute;
+    right: 100%;
+    width: 1.4em;
+    text-align: center;
+  }
 }
 
 .research-page-header {
