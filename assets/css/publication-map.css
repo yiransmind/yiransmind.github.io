@@ -66,6 +66,7 @@ html:not([data-theme="dark"]) .publication-map {
 }
 .publication-map :is(.map-hint, .map-pairs) {
   grid-area: 1 / 1;
+  align-self: center;
   margin: .4rem auto clamp(14px, 2.2vh, 22px);
   text-align: center;
   font-size: 1rem;
@@ -131,20 +132,22 @@ html[lang="zh-Hans"] .map-topics button {
 html[lang="zh-Hans"] .map-topics button span { width: 4.1em; }
 html[lang="zh-Hans"] .map-topics button:nth-child(4) span { width: 5.1em; }
 
-/* Show the pair count in place of the hint, without covering the chart. */
-.map-pairs { align-self: center; color: var(--accent); }
+/* Reserve the tallest caption so wrapping never moves a ribbon under the pointer. */
+.map-pairs {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
 .publication-map:has(.map-pairs button:is(:focus-visible, [data-preview])) .map-hint {
   visibility: hidden;
 }
 .map-pairs button:not(:focus-visible, [data-preview]) {
-  position: absolute;
   clip-path: inset(50%);
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  white-space: nowrap;
+  pointer-events: none;
 }
 .map-pairs button {
+  grid-area: 1 / 1;
   text-wrap: balance;
   color: var(--accent);
 }
