@@ -13,8 +13,7 @@
   for (const row of document.querySelectorAll('.publication-year-content li')) {
     const doi = row.querySelector('a[href*="doi.org/"]')?.pathname.slice(1);
     if (!metadata[doi]?.topics?.length) continue;
-    const year = row.closest('.publication-year').querySelector('.publication-year-title').textContent.trim();
-    records.set(doi, { row, year, doi, topics: metadata[doi].topics });
+    records.set(doi, { row, topics: metadata[doi].topics });
   }
 
   const topicSelect = document.querySelector('.publication-tools [name="topic"]');
@@ -150,9 +149,6 @@
     return hitOrder.find(item => ctx.isPointInStroke(item.path, x, y));
   }
 
-  // Keep the opening reading suggestions in the reference's order while
-  // resolving every title, translation, venue and destination from the list.
-  const featured = ['10.1002/rrq.70158', '10.1007/s00146-026-03294-1', '10.1163/25248502-bja00024'];
   function showResults() {
     const n = count(current);
     const pair = current.indices.length === 2;
@@ -161,29 +157,13 @@
       pair ? '两个方向共有 ' + n + ' 篇论文' : n + ' 篇论文'
     );
     results.querySelector('p').textContent = names(current);
-    const samples = current.papers.slice();
-    if (current === ribbons[0]) {
-      const rank = p => featured.includes(p.doi) ? featured.indexOf(p.doi) : featured.length;
-      samples.sort((a, b) => rank(a) - rank(b));
-    }
-    const items = samples.slice(0, 3).map(({ row, year }) => {
-      const item = document.createElement('li');
-      const link = document.createElement('a');
-      const venue = document.createElement('small');
-      const pdf = row.querySelector('a[href$=".pdf"]');
-      link.href = (pdf || row.querySelector('a[href*="doi.org/"]')).href;
-      link.textContent = row.querySelector('.publication-title').textContent;
-      venue.textContent = row.querySelector('.publication-venue em').textContent.trim() + ' · ' + year;
-      item.append(link, venue);
-      return item;
-    });
-    results.querySelector('ul').replaceChildren(...items);
-    const all = results.querySelector('.map-all');
-    all.querySelector('span').textContent = tr(n === 1 ? 'View paper' : 'View all ' + n + ' papers', '查看全部 ' + n + ' 篇论文');
-    const url = new URL(location.pathname, location.href);
-    url.searchParams.set('topic', current.tags.join(','));
-    if (root.lang.startsWith('zh')) url.searchParams.set('lang', 'zh');
-    all.href = url.href;
+  }
+
+  // Use the full publication rows so the map and list share links and citations.
+  function filterPapers(selection) {
+    map.dispatchEvent(new CustomEvent('publicationmapchange', {
+      detail: selection ? new Set(selection.papers.map(p => p.row)) : null
+    }));
   }
 
   function updateLabels() {
@@ -202,6 +182,7 @@
     current = item;
     for (const group of groups) group.button.setAttribute('aria-pressed', String(group === current));
     showResults();
+    filterPapers(current);
     draw();
   }
 
@@ -233,6 +214,8 @@
       hover = null;
       updateLabels();
       select(current);
+    } else if (save) {
+      filterPapers(null);
     }
     if (save) {
       const url = new URL(location.href);

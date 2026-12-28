@@ -13,20 +13,14 @@ permalink: /publications/
 </div>
 
 <section class="publication-map" id="publication-map" hidden>
-  <div class="map-layout">
-    <div class="map-plot">
-      <canvas aria-hidden="true"></canvas>
-      <div class="map-topics"></div>
-      <div class="map-pairs"></div>
-    </div>
-    <div class="map-results">
-      <div aria-live="polite" aria-atomic="true">
-        <h2></h2>
-        <p></p>
-      </div>
-      <ul></ul>
-      <a class="map-all"><span></span><i class="fas fa-arrow-right-long" aria-hidden="true"></i></a>
-    </div>
+  <div class="map-plot">
+    <canvas aria-hidden="true"></canvas>
+    <div class="map-topics"></div>
+    <div class="map-pairs"></div>
+  </div>
+  <div class="map-results" aria-live="polite" aria-atomic="true">
+    <h2></h2>
+    <p></p>
   </div>
 </section>
 

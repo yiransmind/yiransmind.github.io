@@ -243,6 +243,13 @@
     attributes: true, attributeFilter: ['lang']
   });
 
+  // Map selections temporarily replace, but do not change, the List filters.
+  let mapRows = null;
+  document.getElementById('publication-map')?.addEventListener('publicationmapchange', event => {
+    mapRows = event.detail;
+    applyFilters();
+  });
+
   function applyFilters() {
     const subjects = topic.value ? topic.value.split(',') : [];
     const type = studyTypeSelect.value;
@@ -253,10 +260,10 @@
     all.setAttribute('aria-pressed', String(!selected));
     groups.forEach(entry => {
       const { group, button, count, papers } = entry;
-      const inYear = !selected || selected === entry;
+      const inYear = mapRows !== null || !selected || selected === entry;
       let shown = 0;
       papers.forEach(({ row, indexed, firstOrCorresponding, topics, studyType }) => {
-        row.hidden = !subjects.every(subject => topics.includes(subject)) ||
+        row.hidden = mapRows ? !mapRows.has(row) : !subjects.every(subject => topics.includes(subject)) ||
           (type && studyType !== type) ||
           (indexedOnly.checked && !indexed) ||
           (authorOnly.checked && !firstOrCorresponding);
