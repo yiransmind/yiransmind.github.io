@@ -55,8 +55,8 @@
   const params = new URLSearchParams(location.search);
   // Keep List filters independent of the map, including when a URL is shared.
   const initial = params.get('themes') ?? (params.get('view') === 'map' ? params.get('topic') : null);
-  const selected = new Set(initial === null ? [0, 1, 3] :
-    ids.flatMap((id, i) => initial.split(',').includes(id) ? [i] : []));
+  const requested = (initial || '').split(',');
+  const selected = new Set(ids.flatMap((id, i) => requested.includes(id) ? [i] : []));
   let rows = new Set();
   let hover = null;
 
