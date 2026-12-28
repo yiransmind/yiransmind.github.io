@@ -5,15 +5,16 @@
   const [listButton, mapButton] = views.querySelectorAll('button');
   const canvas = map.querySelector('canvas');
   const ctx = canvas.getContext('2d');
-  const results = map.querySelector('.map-results');
+  const heading = map.querySelector('.map-results h2');
+  const clearButton = map.querySelector('.map-clear');
+  const noResults = map.querySelector('.map-no-results');
   const root = document.documentElement;
   const tr = (en, zh) => root.lang.startsWith('zh') ? zh : en;
   const metadata = JSON.parse(document.getElementById('citation-data').textContent);
   const records = new Map();
   for (const row of document.querySelectorAll('.publication-year-content li')) {
     const doi = row.querySelector('a[href*="doi.org/"]')?.pathname.slice(1);
-    if (!metadata[doi]?.topics?.length) continue;
-    records.set(doi, { row, topics: metadata[doi].topics });
+    if (doi) records.set(doi, { row, topics: metadata[doi]?.topics || [] });
   }
 
   const topicSelect = document.querySelector('.publication-tools [name="topic"]');
@@ -21,15 +22,23 @@
   const options = ids.map(id => Array.from(topicSelect.options).find(o => o.value === id));
   if (!ctx || !records.size || !options.every(Boolean)) return;
 
+  const papers = Array.from(records.values());
+  const matches = indices => papers.filter(p => indices.every(i => p.topics.includes(ids[i])));
   const groups = [];
   function group(indices) {
-    const tags = indices.map(i => ids[i]);
-    const papers = Array.from(records.values()).filter(p => tags.every(tag => p.topics.includes(tag)));
-    if (!papers.length) return;
-    const item = { indices, tags, papers, button: document.createElement('button') };
+    const count = matches(indices).length;
+    const single = indices.length === 1;
+    if (!single && !count) return;
+    const item = { indices, count, button: document.createElement('button') };
     item.button.type = 'button';
     item.button.addEventListener('click', () => select(item));
-    const target = indices.length === 1 ? '.map-topics' : '.map-pairs';
+    if (single) {
+      item.icon = document.createElement('i');
+      item.icon.setAttribute('aria-hidden', 'true');
+      item.label = document.createElement('span');
+      item.button.append(item.icon, item.label);
+    }
+    const target = single ? '.map-topics' : '.map-pairs';
     map.querySelector(target).append(item.button);
     groups.push(item);
     return item;
@@ -42,10 +51,13 @@
       if (shared) ribbons.push(shared);
     }
   }
-  const count = item => item.papers.length;
   const names = item => item.indices.map(i => options[i].textContent).join(' × ');
   const params = new URLSearchParams(location.search);
-  let current = groups.find(item => item.tags.join(',') === params.get('topic')) || ribbons[0] || groups[0];
+  // Keep List filters independent of the map, including when a URL is shared.
+  const initial = params.get('themes') ?? (params.get('view') === 'map' ? params.get('topic') : null);
+  const selected = new Set(initial === null ? [0, 1, 3] :
+    ids.flatMap((id, i) => initial.split(',').includes(id) ? [i] : []));
+  let rows = new Set();
   let hover = null;
 
   // Equal quadrants keep the four fields stable as the bibliography grows.
@@ -72,9 +84,9 @@
     path.closePath();
     return path;
   }
-  const maximum = Math.max(1, ...ribbons.map(count));
+  const maximum = Math.max(1, ...ribbons.map(item => item.count));
   for (const item of ribbons) {
-    item.path = ribbonPath(item.indices, .22 * count(item) / maximum);
+    item.path = ribbonPath(item.indices, .22 * item.count / maximum);
   }
   function draw() {
     const size = Math.round(canvas.clientWidth * (window.devicePixelRatio || 1));
@@ -86,9 +98,9 @@
     const styles = getComputedStyle(map);
     const colours = ['--education', '--interaction', '--systems', '--cognition']
       .map(key => styles.getPropertyValue(key).trim());
-    const active = hover || current;
-    const highlight = item => item === active ||
-      (active.indices.length === 1 && item.indices.includes(active.indices[0]));
+    const highlight = item => item === hover || (rows.size > 0 && (
+      selected.size === 1 ? item.indices.some(i => selected.has(i)) :
+      item.indices.every(i => selected.has(i))));
     const dark = root.dataset.theme === 'dark';
     const edge = dark ? '#f3f9ff' : '#152c40';
     // Paint the active overlap last, so it remains selectable at crossings.
@@ -99,16 +111,16 @@
       scale.addColorStop(0, colours[i]);
       scale.addColorStop(1, colours[j]);
       ctx.fillStyle = scale;
-      ctx.globalAlpha = highlight(item) ? .91 : .32;
+      ctx.globalAlpha = highlight(item) ? .91 : selected.size ? .045 : .55;
       ctx.fill(item.path);
       ctx.lineWidth = .44;
       ctx.strokeStyle = edge;
-      ctx.globalAlpha = highlight(item) ? .62 : .3;
+      ctx.globalAlpha = highlight(item) ? .62 : .16;
       ctx.stroke(item.path);
     }
     ctx.globalAlpha = 1;
     for (const [i, sector] of sectors.entries()) {
-      if (!sector) continue;
+      const active = !selected.size || selected.has(i) || hover?.indices.includes(i);
       const from = angle(i) - quarter / 2 + .035;
       const to = angle(i) + quarter / 2 - .035;
       const path = new Path2D();
@@ -117,13 +129,14 @@
       path.closePath();
       sector.path = path;
       ctx.fillStyle = colours[i];
+      ctx.globalAlpha = active ? 1 : .42;
       ctx.fill(path);
-      ctx.lineWidth = active === sector ? 1.2 : .45;
+      ctx.lineWidth = hover === sector ? 1.2 : .45;
       ctx.strokeStyle = edge;
-      ctx.globalAlpha = active.indices.includes(i) ? .88 : .55;
+      ctx.globalAlpha = active ? .88 : .48;
       ctx.stroke(path);
       ctx.beginPath();
-      const ticks = Math.min(80, count(sector));
+      const ticks = Math.min(80, sector.count);
       for (let n = 0; n < ticks; n++) {
         const a = from + (n + .5) * (to - from) / ticks;
         ctx.moveTo(...polar(a, 99.8));
@@ -150,41 +163,74 @@
   }
 
   function showResults() {
-    const n = count(current);
-    const pair = current.indices.length === 2;
-    results.querySelector('h2').textContent = tr(
-      n + (pair ? ' shared' : '') + (n === 1 ? ' paper' : ' papers'),
-      pair ? '两个方向共有 ' + n + ' 篇论文' : n + ' 篇论文'
+    const n = rows.size;
+    const shared = selected.size > 1;
+    heading.textContent = tr(
+      n + (shared ? ' shared' : '') + (n === 1 ? ' paper' : ' papers'),
+      shared ? '共 ' + n + ' 篇相关论文' : n + ' 篇论文'
     );
-    results.querySelector('p').textContent = names(current);
+    noResults.hidden = n !== 0;
+    clearButton.disabled = !selected.size;
   }
 
   // Use the full publication rows so the map and list share links and citations.
-  function filterPapers(selection) {
-    map.dispatchEvent(new CustomEvent('publicationmapchange', {
-      detail: selection ? new Set(selection.papers.map(p => p.row)) : null
-    }));
+  function filterPapers(detail) {
+    map.dispatchEvent(new CustomEvent('publicationmapchange', { detail }));
   }
 
   function updateLabels() {
     map.setAttribute('aria-label', tr('Research themes and shared papers', '研究方向与交叉论文'));
     for (const item of groups) {
       const name = item === sectors[0] ? tr(names(item), '教育中的人工智能') : names(item);
-      const n = count(item);
+      const n = item.count;
       const hint = name + tr(' · ' + n + (n === 1 ? ' paper' : ' papers'), ' · ' + n + ' 篇论文');
-      item.button.textContent = item.indices.length === 1 ? name : hint;
-      item.button.setAttribute('aria-label', hint);
+      if (item.label) item.label.textContent = name;
+      else item.button.textContent = hint;
       item.button.title = hint;
     }
   }
 
-  function select(item) {
-    current = item;
-    for (const group of groups) group.button.setAttribute('aria-pressed', String(group === current));
+  function renderSelection() {
+    rows = new Set(matches([...selected]).map(p => p.row));
+    for (const item of groups) {
+      const pressed = (item.label || selected.size === 2) && item.indices.every(i => selected.has(i));
+      item.button.setAttribute('aria-pressed', String(pressed));
+      if (item.icon) item.icon.className = pressed ? 'fas fa-circle-check' : 'far fa-circle';
+    }
     showResults();
-    filterPapers(current);
+    filterPapers(rows);
     draw();
   }
+
+  function saveView() {
+    const url = new URL(location.href);
+    if (map.hidden) {
+      url.searchParams.delete('view');
+      url.searchParams.delete('themes');
+    } else {
+      url.searchParams.set('view', 'map');
+      const themes = ids.filter((_, i) => selected.has(i));
+      url.searchParams.set('themes', themes.join(',') || 'all');
+    }
+    url.hash = '';
+    history.replaceState(history.state, '', url);
+  }
+
+  function select(item) {
+    if (item?.indices.length === 1) {
+      const [i] = item.indices;
+      if (selected.has(i)) selected.delete(i);
+      else selected.add(i);
+    } else {
+      // A ribbon is a shortcut to its pair; Clear removes every restriction.
+      selected.clear();
+      item?.indices.forEach(i => selected.add(i));
+    }
+    hover = null;
+    renderSelection();
+    saveView();
+  }
+  clearButton.addEventListener('click', () => select(null));
 
   function preview(item) {
     if (hover === item) return;
@@ -213,17 +259,11 @@
     if (showMap) {
       hover = null;
       updateLabels();
-      select(current);
+      renderSelection();
     } else if (save) {
       filterPapers(null);
     }
-    if (save) {
-      const url = new URL(location.href);
-      if (showMap) url.searchParams.set('view', 'map');
-      else url.searchParams.delete('view');
-      url.hash = '';
-      history.replaceState(history.state, '', url);
-    }
+    if (save) saveView();
   }
   listButton.addEventListener('click', () => setView(false, true));
   mapButton.addEventListener('click', () => setView(true, true));

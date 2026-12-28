@@ -1,6 +1,12 @@
+@font-face {
+  font-family: "Map regular icons";
+  src: url("/assets/webfonts/fa-regular-400.woff2") format("woff2");
+  font-display: swap;
+}
+
 /* The site's reset gives every section display:block, including hidden ones. */
 .publication-map[hidden],
-.publication-map:not([hidden]) ~ :is(.publication-note, .publication-tools, .publication-filters) {
+.publication-map:not([hidden]) ~ :is(.publication-note, .publication-tools, .publication-filters, .publication-empty) {
   display: none;
 }
 
@@ -21,8 +27,25 @@
 
 .publication-views button:first-child { margin-left: -4px; }
 .publication-views button[aria-pressed="true"] { border-color: currentColor; }
-.publication-views button:is(:hover, [aria-pressed="true"]),
-.publication-map button:is(:hover, :focus-visible) { color: var(--accent); }
+.publication-views button:is(:hover, [aria-pressed="true"]) { color: var(--accent); }
+
+@media (min-width: 801px) {
+  .research-console:has(.publication-map:not([hidden])) :is(.console-main, .console-tools) {
+    --reading-width: 1210px;
+  }
+  /* Keep the profile and the view switch in place when changing views. */
+  .research-console:has(.publication-map) :is(.console-main, .console-tools) {
+    --top: clamp(22px, 1.75vw, 30px);
+  }
+  .research-page-header:has(+ article .publication-map) {
+    padding-bottom: .32rem;
+  }
+  .publication-views:not([hidden]) {
+    font-size: clamp(1.08rem, 1.42vw, 1.46rem);
+    gap: 1.65em;
+  }
+}
+.publication-views:has(+ .publication-map:not([hidden])) { margin-bottom: 0; }
 
 .publication-map {
   --education: #86d9bb;
@@ -40,17 +63,28 @@ html:not([data-theme="dark"]) .publication-map {
   --cognition: #79499f;
 }
 
+.publication-map .map-hint {
+  margin: 0 auto clamp(15px, 2.5vh, 25px);
+  text-align: center;
+  font-size: clamp(1rem, 1.4vw, 1.38rem);
+  line-height: 1.35;
+  font-style: italic;
+  color: var(--copy);
+}
 .map-plot {
   position: relative;
-  /* Leave room for the first result on shorter laptop screens. */
-  width: min(100%, clamp(414px, 100svh - 308px, 620px));
+  width: min(100%, clamp(478px, 71svh, 700px));
   margin: 0 auto;
   container-type: inline-size;
+}
+@container papers (min-width: 56rem) {
+  .map-plot { inset-inline-start: -5%; }
+  .publication-map .map-hint { padding-inline-end: 10%; }
 }
 
 .map-plot canvas {
   display: block;
-  width: 82%;
+  width: 65%;
   aspect-ratio: 1;
   margin: auto;
   touch-action: manipulation;
@@ -58,35 +92,37 @@ html:not([data-theme="dark"]) .publication-map {
 
 .map-topics button {
   position: absolute;
-  width: min-content;
-  max-width: 34%;
-  min-height: 40px;
+  display: flex;
+  align-items: flex-start;
+  gap: .46em;
+  min-height: 44px;
+  max-width: 32%;
   line-height: 1.08;
-  font-size: clamp(.97rem, 4.4cqi, 1.65rem);
+  font-size: clamp(1rem, 3.8cqi, 1.65rem);
   text-align: left;
   overflow-wrap: normal;
 }
-.map-topics button:nth-child(1) { inset: 0 auto auto 1%; color: var(--education); }
+.map-topics button span { width: min-content; }
+.map-topics button i { margin-top: .16em; font-size: .88em; }
+.map-topics .far { font-family: "Map regular icons"; font-weight: 400; }
+.map-topics button:nth-child(1) { inset: 2% auto auto 0; color: var(--education); }
 .map-topics button:nth-child(2) {
-  inset: 0 0 auto auto;
+  inset: 2% 0 auto auto;
   color: var(--interaction);
-  text-align: right;
-  width: 5.1em;
 }
-.map-topics button:nth-child(3) { inset: auto 0 0 auto; color: var(--systems); }
-.map-topics button:nth-child(4) { inset: auto auto 0 1%; color: var(--cognition); }
-.map-topics button:is(:hover, :focus-visible, [aria-pressed="true"]) {
-  color: var(--heading);
+.map-topics button:nth-child(2) span { width: 5.1em; }
+.map-topics button:nth-child(3) { inset: auto 0 2% auto; color: var(--systems); }
+.map-topics button:nth-child(4) { inset: auto auto 2% 0; color: var(--cognition); }
+.map-topics button:is(:hover, :focus-visible) span, .map-clear:enabled:hover {
   text-decoration: underline;
   text-underline-offset: .17em;
 }
 html[lang="zh-Hans"] .map-topics button {
-  width: 4.25em;
-  font-size: clamp(.85rem, 3.7cqi, 1.35rem);
+  font-size: clamp(.9rem, 3.45cqi, 1.35rem);
   line-height: 1.3;
 }
-html[lang="zh-Hans"] .map-topics button:nth-child(3) { text-align: right; }
-html[lang="zh-Hans"] .map-topics button:nth-child(4) { width: 5.2em; }
+html[lang="zh-Hans"] .map-topics button span { width: 4.1em; }
+html[lang="zh-Hans"] .map-topics button:nth-child(4) span { width: 5.1em; }
 
 /* Native equivalents for the ribbons, revealed when reached by keyboard. */
 .map-pairs button:not(:focus-visible) {
@@ -112,22 +148,48 @@ html[lang="zh-Hans"] .map-topics button:nth-child(4) { width: 5.2em; }
 .map-results {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: .25rem 1rem;
-  margin-top: var(--entry-gap);
-  padding-bottom: .85rem;
+  margin-top: clamp(18px, 3.75svh, 40px);
+  padding-bottom: .6rem;
   border-bottom: 1px solid var(--rule);
 }
-.map-results p {
-  color: var(--copy);
-  font-size: clamp(.96rem, 2.1cqi, 1.1rem);
-  font-style: italic;
-  line-height: 1.3;
+.map-results h2 { font-size: clamp(1.4rem, 3.25cqi, 2.45rem); }
+.map-results .map-clear {
+  min-height: 44px;
+  color: var(--accent);
+  font-size: clamp(.96rem, 1.85cqi, 1.35rem);
+}
+.map-results .map-clear:disabled { color: var(--muted); cursor: default; }
+.publication-map .map-no-results { margin-top: var(--entry-gap); color: var(--copy); }
+.publication-map:not([hidden]):has(.map-no-results:not([hidden])) ~ .publication-theme-groups { display: none; }
+.publication-map:not([hidden]) ~ .publication-theme-groups {
+  --entry-gap: clamp(16px, 1.1vw, 20px);
+  --meta-size: clamp(.94rem, 1.28vw, 1.32rem);
+}
+@media (min-width: 801px) {
+  .publication-map:not([hidden]) ~ .publication-theme-groups .publication-title {
+    font-size: clamp(1.16rem, 1.73vw, 1.8rem);
+    line-height: 1.28;
+  }
+  .publication-map:not([hidden]) ~ .publication-theme-groups .publication-tags {
+    font-size: clamp(.86rem, 1.17vw, 1.2rem);
+  }
+  .publication-map:not([hidden]) ~ .publication-theme-groups .publication-authors {
+    margin-top: .2rem;
+    color: var(--copy);
+  }
 }
 
-@container papers (max-width: 25rem) {
-  .map-plot { padding-block: .65rem; }
-  .map-plot canvas { width: 78%; }
-  .map-topics button { font-size: .9rem; }
+@container papers (max-width: 29rem) {
+  .publication-map .map-hint { margin: .7rem auto 1rem; }
+  .map-plot { padding-block: 2.7rem 3.3rem; }
+  .map-plot canvas { width: 80%; }
+  .map-topics button { max-width: 47%; font-size: .96rem; gap: .35em; }
+  .map-topics button:nth-child(n+3) { bottom: 0; }
+  .map-topics button i { font-size: 1em; margin-top: .04em; }
+  .map-results { margin-top: .8rem; padding-bottom: .25rem; }
+  .map-results h2 { font-size: 1.28rem; }
+  html[lang="zh-Hans"] .map-results h2 { font-size: 1.13rem; }
 }

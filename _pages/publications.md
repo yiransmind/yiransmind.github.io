@@ -13,15 +13,17 @@ permalink: /publications/
 </div>
 
 <section class="publication-map" id="publication-map" hidden>
+  <p class="map-hint" data-zh="选择研究方向，查看同时涉及这些方向的论文。">Select themes to find papers they share.</p>
   <div class="map-plot">
     <canvas aria-hidden="true"></canvas>
     <div class="map-topics"></div>
     <div class="map-pairs"></div>
   </div>
-  <div class="map-results" aria-live="polite" aria-atomic="true">
-    <h2></h2>
-    <p></p>
+  <div class="map-results">
+    <h2 aria-live="polite" aria-atomic="true"></h2>
+    <button type="button" class="map-clear" data-zh="清除选择">Clear selection</button>
   </div>
+  <p class="map-no-results" hidden data-zh="暂无同时涉及这些方向的论文。请取消选择一个研究方向，或清除选择。">No papers match all selected themes. Deselect a theme or clear the selection.</p>
 </section>
 
 <div class="publication-note">
