@@ -51,7 +51,7 @@
       if (shared) ribbons.push(shared);
     }
   }
-  const names = item => item.indices.map(i => options[i].textContent).join(' × ');
+  const topicName = i => i === 0 ? tr(options[i].textContent, '教育中的人工智能') : options[i].textContent;
   const params = new URLSearchParams(location.search);
   // Keep List filters independent of the map, including when a URL is shared.
   const initial = params.get('themes') ?? (params.get('view') === 'map' ? params.get('topic') : null);
@@ -66,27 +66,42 @@
   const angle = i => Math.PI + (i + .5) * quarter;
   const inner = 90;
   const polar = (a, r = inner) => [r * Math.cos(a), r * Math.sin(a)];
-  function ribbonPath([i, j], halfWidth) {
-    const a = angle(i);
-    const b = angle(j);
-    const opposite = j - i === 2;
-    const [dx, dy] = opposite ? [0, 29] : polar((a + b) / 2, j - i === 3 ? 56 : -56);
+  // Give each pair its own landing space, ordered around the opposite arc.
+  // Use one scale for both ends: a paper can belong to several pairs.
+  const gap = .07;
+  const bundles = sectors.map((_, i) => ribbons
+    .filter(item => item.indices.includes(i))
+    .sort((a, b) => {
+      const distance = item => (item.indices.find(k => k !== i) - i + ids.length) % ids.length;
+      return distance(b) - distance(a);
+    }));
+  const total = bundle => bundle.reduce((sum, item) => sum + item.count, 0);
+  const step = .92 / Math.max(1, ...bundles.map(total));
+  bundles.forEach((bundle, i) => {
+    let start = angle(i) - (total(bundle) * step + (bundle.length - 1) * gap) / 2;
+    for (const item of bundle) {
+      const end = start + item.count * step;
+      (item.ends ??= []).push([start, end]);
+      start = end + gap;
+    }
+  });
+  function ribbonPath({ indices: [i, j], ends: [[a0, a1], [b0, b1]] }) {
     const path = new Path2D();
+    const [dx, dy] = j - i === 2 ? [0, 16] : polar((angle(i) + angle(j)) / 2, j - i === 3 ? 42 : -42);
     function span(from, to) {
       const [x, y] = polar(from);
       const [u, v] = polar(to);
       path.quadraticCurveTo((x + u) / 2 + dx, (y + v) / 2 + dy, u, v);
     }
-    path.arc(0, 0, inner, a - halfWidth, a + halfWidth);
-    span(a + halfWidth, b - halfWidth);
-    path.arc(0, 0, inner, b - halfWidth, b + halfWidth);
-    span(b + halfWidth, a - halfWidth);
+    path.arc(0, 0, inner, a0, a1);
+    span(a1, b0);
+    path.arc(0, 0, inner, b0, b1);
+    span(b1, a0);
     path.closePath();
     return path;
   }
-  const maximum = Math.max(1, ...ribbons.map(item => item.count));
   for (const item of ribbons) {
-    item.path = ribbonPath(item.indices, .22 * item.count / maximum);
+    item.path = ribbonPath(item);
   }
   function draw() {
     const size = Math.round(canvas.clientWidth * (window.devicePixelRatio || 1));
@@ -98,24 +113,28 @@
     const styles = getComputedStyle(map);
     const colours = ['--education', '--interaction', '--systems', '--cognition']
       .map(key => styles.getPropertyValue(key).trim());
-    const highlight = item => item === hover || (rows.size > 0 && (
-      selected.size === 1 ? item.indices.some(i => selected.has(i)) :
-      item.indices.every(i => selected.has(i))));
+    function highlight(item) {
+      if (hover) return item === hover || (hover.indices.length === 1 && item.indices.includes(hover.indices[0]));
+      if (!rows.size) return false;
+      if (selected.size === 1) return item.indices.some(i => selected.has(i));
+      return item.indices.every(i => selected.has(i));
+    }
     const dark = root.dataset.theme === 'dark';
     const edge = dark ? '#f3f9ff' : '#152c40';
     // Paint the active overlap last, so it remains selectable at crossings.
     const order = [...ribbons].sort((a, b) => Number(highlight(a)) - Number(highlight(b)));
     for (const item of order) {
       const [i, j] = item.indices;
-      const scale = ctx.createLinearGradient(...polar(angle(i)), ...polar(angle(j)));
+      const [a, b] = item.ends.map(([start, end]) => (start + end) / 2);
+      const scale = ctx.createLinearGradient(...polar(a), ...polar(b));
       scale.addColorStop(0, colours[i]);
       scale.addColorStop(1, colours[j]);
       ctx.fillStyle = scale;
-      ctx.globalAlpha = highlight(item) ? .91 : selected.size ? .045 : .55;
+      ctx.globalAlpha = highlight(item) ? .94 : selected.size || hover ? .08 : dark ? .73 : .59;
       ctx.fill(item.path);
       ctx.lineWidth = .44;
       ctx.strokeStyle = edge;
-      ctx.globalAlpha = highlight(item) ? .62 : .16;
+      ctx.globalAlpha = highlight(item) ? .72 : selected.size || hover ? .13 : .4;
       ctx.stroke(item.path);
     }
     ctx.globalAlpha = 1;
@@ -165,9 +184,9 @@
   function showResults() {
     const n = rows.size;
     const shared = selected.size > 1;
-    heading.textContent = tr(
-      n + (shared ? ' shared' : '') + (n === 1 ? ' paper' : ' papers'),
-      shared ? '共 ' + n + ' 篇相关论文' : n + ' 篇论文'
+    heading.textContent = !n ? tr('No shared papers', '暂无匹配的论文') : tr(
+      (selected.size ? '' : 'All ') + n + (shared ? ' shared' : '') + (n === 1 ? ' paper' : ' papers'),
+      !selected.size ? '全部论文（' + n + ' 篇）' : n + ' 篇相关论文'
     );
     noResults.hidden = n !== 0;
     clearButton.disabled = !selected.size;
@@ -181,11 +200,17 @@
   function updateLabels() {
     map.setAttribute('aria-label', tr('Research themes and shared papers', '研究方向与交叉论文'));
     for (const item of groups) {
-      const name = item === sectors[0] ? tr(names(item), '教育中的人工智能') : names(item);
+      const name = item.indices.map(topicName).join(' × ');
       const n = item.count;
-      const hint = name + tr(' · ' + n + (n === 1 ? ' paper' : ' papers'), ' · ' + n + ' 篇论文');
-      if (item.label) item.label.textContent = name;
-      else item.button.textContent = hint;
+      const count = tr(n + (n === 1 ? ' paper' : ' papers'), n + ' 篇论文');
+      const hint = name + ' · ' + count;
+      if (item.label) {
+        const total = document.createElement('small');
+        total.textContent = count;
+        item.label.replaceChildren(name, total);
+        item.button.setAttribute('aria-label', name);
+        item.button.setAttribute('aria-description', count);
+      } else item.button.textContent = hint;
       item.button.title = hint;
     }
   }
@@ -226,17 +251,25 @@
       selected.clear();
       item?.indices.forEach(i => selected.add(i));
     }
-    hover = null;
+    setPreview(null);
     renderSelection();
     saveView();
   }
-  clearButton.addEventListener('click', () => select(null));
+  clearButton.addEventListener('click', event => {
+    select(null);
+    if (event.detail === 0) heading.focus({ preventScroll: true });
+  });
 
+  function setPreview(item) {
+    hover?.button.removeAttribute('data-preview');
+    hover = item;
+    if (item?.indices.length === 2) item.button.setAttribute('data-preview', '');
+    canvas.style.cursor = item ? 'pointer' : '';
+    canvas.title = item?.label ? item.button.title : '';
+  }
   function preview(item) {
     if (hover === item) return;
-    hover = item;
-    canvas.style.cursor = item ? 'pointer' : '';
-    canvas.title = item?.button.title || '';
+    setPreview(item);
     draw();
   }
   canvas.addEventListener('pointermove', event => {
@@ -248,6 +281,10 @@
     if (item) select(item);
   });
   for (const item of groups) {
+    item.button.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') preview(item);
+    });
+    item.button.addEventListener('pointerleave', () => preview(null));
     item.button.addEventListener('focus', () => preview(item));
     item.button.addEventListener('blur', () => preview(null));
   }
@@ -257,7 +294,7 @@
     mapButton.setAttribute('aria-pressed', String(showMap));
     map.hidden = !showMap;
     if (showMap) {
-      hover = null;
+      setPreview(null);
       updateLabels();
       renderSelection();
     } else if (save) {

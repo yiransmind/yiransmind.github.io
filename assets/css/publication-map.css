@@ -30,9 +30,6 @@
 .publication-views button:is(:hover, [aria-pressed="true"]) { color: var(--accent); }
 
 @media (min-width: 801px) {
-  .research-console:has(.publication-map:not([hidden])) :is(.console-main, .console-tools) {
-    --reading-width: 1210px;
-  }
   /* Keep the profile and the view switch in place when changing views. */
   .research-console:has(.publication-map) :is(.console-main, .console-tools) {
     --top: clamp(22px, 1.75vw, 30px);
@@ -41,7 +38,7 @@
     padding-bottom: .32rem;
   }
   .publication-views:not([hidden]) {
-    font-size: clamp(1.08rem, 1.42vw, 1.46rem);
+    font-size: 1.1rem;
     gap: 1.65em;
   }
 }
@@ -63,28 +60,30 @@ html:not([data-theme="dark"]) .publication-map {
   --cognition: #79499f;
 }
 
-.publication-map .map-hint {
-  margin: 0 auto clamp(15px, 2.5vh, 25px);
+.publication-map:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.publication-map :is(.map-hint, .map-pairs) {
+  grid-area: 1 / 1;
+  margin: .4rem auto clamp(14px, 2.2vh, 22px);
   text-align: center;
-  font-size: clamp(1rem, 1.4vw, 1.38rem);
+  font-size: 1rem;
   line-height: 1.35;
   font-style: italic;
   color: var(--copy);
+  text-wrap: balance;
 }
 .map-plot {
   position: relative;
-  width: min(100%, clamp(478px, 71svh, 700px));
+  width: min(100%, clamp(485px, 70svh, 670px));
   margin: 0 auto;
   container-type: inline-size;
-}
-@container papers (min-width: 56rem) {
-  .map-plot { inset-inline-start: -5%; }
-  .publication-map .map-hint { padding-inline-end: 10%; }
 }
 
 .map-plot canvas {
   display: block;
-  width: 65%;
+  width: 62%;
   aspect-ratio: 1;
   margin: auto;
   touch-action: manipulation;
@@ -98,11 +97,19 @@ html:not([data-theme="dark"]) .publication-map {
   min-height: 44px;
   max-width: 32%;
   line-height: 1.08;
-  font-size: clamp(1rem, 3.8cqi, 1.65rem);
+  font-size: clamp(1rem, 3.7cqi, 1.25rem);
   text-align: left;
   overflow-wrap: normal;
 }
 .map-topics button span { width: min-content; }
+.map-topics button small {
+  display: inline-block;
+  margin-top: .32em;
+  color: var(--muted);
+  font: 400 .78em/1.2 var(--site-serif);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 .map-topics button i { margin-top: .16em; font-size: .88em; }
 .map-topics .far { font-family: "Map regular icons"; font-weight: 400; }
 .map-topics button:nth-child(1) { inset: 2% auto auto 0; color: var(--education); }
@@ -124,8 +131,12 @@ html[lang="zh-Hans"] .map-topics button {
 html[lang="zh-Hans"] .map-topics button span { width: 4.1em; }
 html[lang="zh-Hans"] .map-topics button:nth-child(4) span { width: 5.1em; }
 
-/* Native equivalents for the ribbons, revealed when reached by keyboard. */
-.map-pairs button:not(:focus-visible) {
+/* Show the pair count in place of the hint, without covering the chart. */
+.map-pairs { align-self: center; color: var(--accent); }
+.publication-map:has(.map-pairs button:is(:focus-visible, [data-preview])) .map-hint {
+  visibility: hidden;
+}
+.map-pairs button:not(:focus-visible, [data-preview]) {
   position: absolute;
   clip-path: inset(50%);
   width: 1px;
@@ -133,16 +144,9 @@ html[lang="zh-Hans"] .map-topics button:nth-child(4) span { width: 5.1em; }
   overflow: hidden;
   white-space: nowrap;
 }
-.map-pairs button:focus-visible {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 68%;
-  padding: .5rem;
-  background: var(--background);
-  line-height: 1.35;
-  font-size: .9rem;
+.map-pairs button {
+  text-wrap: balance;
+  color: var(--accent);
 }
 
 .map-results {
@@ -151,45 +155,31 @@ html[lang="zh-Hans"] .map-topics button:nth-child(4) span { width: 5.1em; }
   align-items: center;
   justify-content: space-between;
   gap: .25rem 1rem;
-  margin-top: clamp(18px, 3.75svh, 40px);
-  padding-bottom: .6rem;
+  margin-top: clamp(12px, 2.4svh, 28px);
+  padding-bottom: .35rem;
   border-bottom: 1px solid var(--rule);
 }
-.map-results h2 { font-size: clamp(1.4rem, 3.25cqi, 2.45rem); }
+.map-results h2 { font-size: clamp(1.4rem, 3.4cqi, 1.65rem); }
 .map-results .map-clear {
   min-height: 44px;
   color: var(--accent);
-  font-size: clamp(.96rem, 1.85cqi, 1.35rem);
+  font-size: 1rem;
 }
-.map-results .map-clear:disabled { color: var(--muted); cursor: default; }
+.map-results .map-clear:disabled { visibility: hidden; }
 .publication-map .map-no-results { margin-top: var(--entry-gap); color: var(--copy); }
 .publication-map:not([hidden]):has(.map-no-results:not([hidden])) ~ .publication-theme-groups { display: none; }
-.publication-map:not([hidden]) ~ .publication-theme-groups {
-  --entry-gap: clamp(16px, 1.1vw, 20px);
-  --meta-size: clamp(.94rem, 1.28vw, 1.32rem);
-}
-@media (min-width: 801px) {
-  .publication-map:not([hidden]) ~ .publication-theme-groups .publication-title {
-    font-size: clamp(1.16rem, 1.73vw, 1.8rem);
-    line-height: 1.28;
-  }
-  .publication-map:not([hidden]) ~ .publication-theme-groups .publication-tags {
-    font-size: clamp(.86rem, 1.17vw, 1.2rem);
-  }
-  .publication-map:not([hidden]) ~ .publication-theme-groups .publication-authors {
-    margin-top: .2rem;
-    color: var(--copy);
-  }
-}
+.publication-map:not([hidden]) ~ .publication-theme-groups .publication-year { padding-top: 1rem; }
 
 @container papers (max-width: 29rem) {
-  .publication-map .map-hint { margin: .7rem auto 1rem; }
-  .map-plot { padding-block: 2.7rem 3.3rem; }
-  .map-plot canvas { width: 80%; }
-  .map-topics button { max-width: 47%; font-size: .96rem; gap: .35em; }
+  .publication-map :is(.map-hint, .map-pairs) { margin: .4rem auto .65rem; }
+  .map-plot { padding-block: 3.6rem; }
+  .map-plot canvas { width: min(68%, max(200px, 30svh)); }
+  .map-topics button { max-width: 49%; font-size: 1rem; gap: .35em; }
+  .map-topics button:nth-child(-n+2) { top: 0; }
   .map-topics button:nth-child(n+3) { bottom: 0; }
+  .map-topics button small { font-size: .85em; margin-top: .15em; }
   .map-topics button i { font-size: 1em; margin-top: .04em; }
-  .map-results { margin-top: .8rem; padding-bottom: .25rem; }
+  .map-results { margin-top: .25rem; padding-bottom: .15rem; }
   .map-results h2 { font-size: 1.28rem; }
   html[lang="zh-Hans"] .map-results h2 { font-size: 1.13rem; }
 }
