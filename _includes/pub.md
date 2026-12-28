@@ -20,6 +20,11 @@
     <span class="publication-authors" markdown="1">**Du, Y.**\* (2027)</span>
     <span class="publication-venue" markdown="1">*Brain and Language*</span>
     <span class="publication-tags" markdown="1"><span>SCI</span> <span>IF 2.4</span> [DOI](https://doi.org/10.1016/j.bandl.2026.105879) [PDF](/files/publications/irony-eeg-erp-review.pdf)</span>
+
+  - <span class="publication-title" markdown="1">Epistemic dependence in AI-mediated reading</span>
+    <span class="publication-authors" markdown="1">Tang, M., & **Du, Y.**\* (2027)</span>
+    <span class="publication-venue" markdown="1">*Reading Research Quarterly*</span>
+    <span class="publication-tags" markdown="1"><span>SSCI</span> <span>IF 3.8</span> [DOI](https://doi.org/10.1002/rrq.70158) [PDF](/files/publications/epistemic-dependence-ai-mediated-reading.pdf)</span>
   </div>
   </details>
 
