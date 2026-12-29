@@ -31,64 +31,72 @@
   }
 
   function select(entry) {
+    if (entry === active) return;
     active = entry;
     render();
     updateAddress();
   }
 
-  function control(entry, parent) {
+  // Each city is a second, clickable label for its timeline control. This keeps
+  // one chronological set of options for keyboard and screen reader visitors.
+  const items = entries.map(entry => {
     const button = document.createElement('button');
+    const pin = document.createElement('label');
+    const id = entry.dataset.campus;
+    button.id = 'study-' + id;
     button.type = 'button';
-    button.dataset.stop = entry.dataset.campus;
+    button.setAttribute('role', 'radio');
+    button.setAttribute('aria-controls', record.id);
+    pin.htmlFor = button.id;
+    pin.dataset.stop = button.dataset.stop = id;
     const icon = document.createElement('i');
     icon.setAttribute('aria-hidden', 'true');
-    button.append(icon, document.createElement('span'));
-    if (parent === stops) button.append(document.createElement('small'));
+    button.append(icon, document.createElement('span'), document.createElement('small'));
+    pin.append(icon.cloneNode(), document.createElement('span'));
     button.addEventListener('click', () => select(entry));
-    parent.append(button);
-    return button;
-  }
+    stops.append(button);
+    (inUK(entry) ? uk : world).append(pin);
+    return {entry, button, pin};
+  });
 
-  const items = entries.map(entry => ({
-    entry, button: control(entry, stops), pin: control(entry, inUK(entry) ? uk : world)
-  }));
-  // The two transcontinental routes meet in Liverpool on the overview.
-  const arrival = items.find(item => item.entry.dataset.campus === 'liverpool');
-  const anchor = control(arrival.entry, world);
-  anchor.classList.add('journey-anchor');
-  anchor.tabIndex = -1;
+  // The UK overview point links the routes visually to the three inset labels.
+  const anchor = document.createElement('i');
+  anchor.className = 'journey-anchor fas fa-circle';
+  world.append(anchor);
   // Arrow keys follow the same chronological order on the two layouts.
   stops.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const index = items.findIndex(item => item.button === event.target);
     const last = items.length - 1;
     const next = {ArrowRight: index + 1, ArrowDown: index + 1,
       ArrowLeft: index - 1, ArrowUp: index - 1, Home: 0, End: last}[event.key];
     if (next === undefined || index < 0) return;
     event.preventDefault();
-    const item = items[Math.max(0, Math.min(last, next))];
-    item.button.focus();
+    const item = items[(next + items.length) % items.length];
     select(item.entry);
+    item.button.focus();
   });
 
   function render() {
     const zh = root.lang.startsWith('zh');
+    stops.setAttribute('aria-label', zh ? '按时间选择就读院校' : 'Education timeline');
     for (const {entry, button, pin} of items) {
       const chosen = entry === active;
       const city = zh ? entry.dataset.cityZh : entry.dataset.city;
       const school = entry.querySelector('h2').textContent;
       const dates = entry.querySelector('.education-dates').textContent.replace('（在读）', '');
-      for (const element of [button, pin]) {
-        element.setAttribute('aria-pressed', String(chosen));
-        element.setAttribute('aria-label', [city, dates, school].join(zh ? '，' : ', '));
-        element.querySelector('i').className = chosen ? 'fas fa-circle-dot' : 'fas fa-circle';
-      }
+      button.tabIndex = chosen ? 0 : -1;
+      button.setAttribute('aria-checked', String(chosen));
+      button.setAttribute('aria-label', [city, dates, school].join(zh ? '，' : ', '));
+      pin.classList.toggle('is-selected', chosen);
+      button.querySelector('i').className = pin.querySelector('i').className =
+        chosen ? 'fas fa-circle-dot' : 'fas fa-circle';
       button.querySelector('span').textContent = city;
       button.querySelector('small').textContent = dates;
       pin.querySelector('span').textContent = entry.dataset.campus === 'cambridge'
         ? (zh ? '剑桥' : 'Cambridge') : city;
     }
-    anchor.setAttribute('aria-label', arrival.pin.getAttribute('aria-label'));
-    anchor.querySelector('i').className = arrival.pin.querySelector('i').className;
+    anchor.classList.toggle('is-selected', inUK(active));
     record.replaceChildren(...['h2', '.education-degree', '.education-supervisor']
       .map(selector => active.querySelector(selector).cloneNode(true)));
     draw();
@@ -122,9 +130,9 @@
       ctx.stroke(sheet.borders);
       ctx.strokeStyle = colour('route');
       for (const key of ['asia', 'atlantic']) {
-        const highlight = key === 'asia' ? active.dataset.campus === 'suzhou'
+        const highlight = key === 'asia' ? ['suzhou', 'liverpool'].includes(active.dataset.campus)
           : ['harvard', 'london'].includes(active.dataset.campus);
-        ctx.lineWidth = Math.max(1.2 / scale, highlight ? 3.5 : 2.1);
+        ctx.lineWidth = Math.max((highlight ? 1.9 : 1.1) / scale, highlight ? 3.5 : 2.1);
         ctx.stroke(sheet[key]);
       }
 

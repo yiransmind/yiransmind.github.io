@@ -14,13 +14,13 @@ permalink: /education/
 
 <section class="education-map" id="education-map" hidden>
   <div class="journey">
-    <div class="journey-atlas" data-map="/assets/education-map.json?v={{ site.time | date: '%s' }}">
+    <div class="journey-atlas" aria-hidden="true" data-map="/assets/education-map.json?v={{ site.time | date: '%s' }}">
       <div class="journey-world"><canvas aria-hidden="true"></canvas></div>
       <div class="journey-uk"><canvas aria-hidden="true"></canvas></div>
     </div>
-    <div class="journey-stops"></div>
+    <div class="journey-stops" role="radiogroup"></div>
   </div>
-  <div class="journey-record" aria-live="polite" aria-atomic="true"></div>
+  <div class="journey-record" id="journey-record" aria-live="polite" aria-atomic="true"></div>
 </section>
 
 <div class="education-list" id="education-list">

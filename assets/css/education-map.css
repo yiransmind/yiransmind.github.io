@@ -52,7 +52,7 @@ html:not([data-theme="dark"]) .education-map {
   --halo: #faf9f6;
 }
 
-.journey-atlas { position: relative; }
+.journey-atlas { position: relative; container-type: inline-size; }
 .journey-world, .journey-uk { position: relative; }
 .journey-world { aspect-ratio: 1112 / 392; }
 /* Feather the cropped edges of the geographic layer only, never the controls. */
@@ -71,60 +71,64 @@ html:not([data-theme="dark"]) .education-map {
 }
 .journey-atlas canvas { display: block; width: 100%; height: 100%; }
 .journey-atlas:not(.is-ready) { visibility: hidden; }
-.journey-atlas button {
+.journey-atlas label {
   position: absolute;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
   color: var(--route);
-  font-size: clamp(14px, 2cqi, 22px);
+  font-size: clamp(15px, 2cqi, 22px);
   width: max-content;
   white-space: nowrap;
   text-shadow: 0 1px 3px var(--halo), 0 0 5px var(--halo);
   line-height: 1.2;
-}
-.journey-atlas button {
   padding: .34em .15em .34em .84em;
   transform: translateY(-50%);
-  text-align: left;
 }
-.journey-atlas button span { color: var(--heading); }
-.journey-atlas button:hover span, .journey-atlas button:focus-visible span {
+.journey-atlas label span { color: var(--heading); }
+.journey-atlas label.is-selected span {
+  color: var(--route);
   text-decoration: underline;
   text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
 }
-.journey-atlas button i {
+.journey-atlas label:hover span { color: var(--route); }
+.journey-atlas label i, .journey-world .journey-anchor {
   position: absolute;
   top: 50%;
   left: 0;
-  font-size: .64em;
+  font-size: .6em;
   transform: translate(-50%, -50%);
-  text-shadow: 0 0 .55em var(--route);
+  text-shadow: 0 0 .45em var(--route);
 }
-.journey-atlas button[aria-pressed="true"] i {
-  font-size: .96em;
-  text-shadow: 0 0 .65em var(--route), 0 0 1.1em var(--route);
+.journey-atlas label.is-selected i {
+  font: 400 1em/1 "Journey regular icons";
+  text-shadow: 0 0 3px var(--halo), 0 0 6px var(--halo);
 }
 .journey-world .journey-anchor {
-  transform: translate(-50%, -50%);
-  padding: 0;
-  width: 2em;
-  height: 2em;
+  color: var(--route);
+  font-size: clamp(6px, .82cqi, 10px);
+  pointer-events: none;
 }
-.journey-world .journey-anchor i { left: 50%; font-size: .52em; }
-.journey-world .journey-anchor:hover i { font-size: .76em; }
-.journey-uk button {
-  font-size: clamp(13px, 1.86cqi, 21px);
-  padding-left: .54em;
+.journey-world .journey-anchor.is-selected { text-shadow: 0 0 .6em var(--route); }
+.journey-uk label {
+  font-size: clamp(14px, 1.86cqi, 21px);
+  min-height: 34px;
+  padding: .25em .12em .25em .62em;
 }
-.journey-uk button i { font-size: .34em; }
-.journey-uk button[aria-pressed="true"] i { font-size: .64em; }
+.journey-uk label i { font-size: .36em; }
+.journey-uk label.is-selected i { font-size: .74em; }
 .journey-uk [data-stop="liverpool"] {
   transform: translate(-100%, -50%);
-  padding: .34em .52em .34em .1em;
+  padding: .25em .62em .25em .1em;
 }
 .journey-uk [data-stop="liverpool"] i { left: 100%; }
-.journey-uk [data-stop="cambridge"] { transform: translateY(-78%); }
-.journey-uk [data-stop="cambridge"] i { top: 78%; }
-.journey-uk [data-stop="london"] { transform: translateY(-22%); }
-.journey-uk [data-stop="london"] i { top: 22%; }
+/* Grow the targets away from each other; the geographic points stay fixed. */
+.journey-uk [data-stop="cambridge"] { transform: translateY(calc(-100% + 4px)); }
+.journey-uk [data-stop="cambridge"] i { top: calc(100% - 4px); }
+.journey-uk [data-stop="london"] { transform: translateY(-4px); }
+.journey-uk [data-stop="london"] i { top: 4px; }
 
 .journey-stops {
   display: flex;
@@ -160,9 +164,9 @@ html:not([data-theme="dark"]) .education-map {
   font-size: .91em;
   font-variant-numeric: tabular-nums;
 }
-.journey-stops button:is([aria-pressed="true"], :hover, :focus-visible),
-.journey-stops button:is([aria-pressed="true"], :hover, :focus-visible) small { color: var(--accent); }
-.journey-stops button[aria-pressed="true"] i {
+.journey-stops button:is([aria-checked="true"], :hover, :focus-visible),
+.journey-stops button:is([aria-checked="true"], :hover, :focus-visible) small { color: var(--accent); }
+.journey-stops button[aria-checked="true"] i {
   font: 400 1.22em/1 "Journey regular icons";
 }
 .journey-record { border-top: 1px solid var(--rule); padding-top: 2.55cqi; }
@@ -179,17 +183,37 @@ html:not([data-theme="dark"]) .education-map {
   color: var(--muted);
 }
 
+/* Keep the route and its selected degree together on shallow laptop screens. */
+@media (max-height: 900px) {
+  @container education (width > 640px) {
+    .journey-atlas { max-width: max(760px, 119svh); margin-inline: auto; }
+    .journey-stops { margin: 1cqi 0 1.9cqi; font-size: clamp(15px, 2.24cqi, 1.18rem); }
+    .journey-record { padding-top: min(1.45cqi, 13px); }
+    .journey-record h2 { font-size: clamp(1.46rem, 3.65cqi, 2rem); }
+    .journey-record .education-degree { font-size: clamp(1.05rem, 2.5cqi, 1.32rem); }
+    .journey-record .education-supervisor { font-size: clamp(.95rem, 2.08cqi, 1.1rem); }
+  }
+}
+@container education (width > 640px) and (width <= 830px) {
+  .journey-uk { inset: 23% auto auto 47.8%; width: 27.2%; }
+  .journey-uk label { font-size: clamp(13px, 1.98cqi, 16px); }
+  .journey-stops button { width: 16%; }
+  .journey-stops::before { inset-inline: 8%; }
+  .journey-world [data-stop="suzhou"] { padding-left: .65em; font-size: 14px; }
+}
+
 /* Give the zoom its own space instead of squeezing five labels onto a phone. */
-@container education (max-width: 42rem) {
+@container education (max-width: 640px) {
   .journey {
     display: grid;
     grid-template-columns: minmax(0, 1fr) max-content;
     align-items: center;
-    gap: 1rem 4cqi;
-    margin-bottom: 1.2rem;
+    gap: .8rem 4cqi;
+    margin-bottom: 1rem;
   }
   .journey-atlas:not([hidden]) { display: contents; }
   .journey-world { grid-column: 1 / -1; }
+  .journey-world label { font-size: clamp(14px, 4.2cqi, 18px); }
   .journey-world [data-stop="suzhou"] {
     transform: translate(-100%, -50%);
     padding: .4em .8em .4em .1em;
@@ -199,14 +223,10 @@ html:not([data-theme="dark"]) .education-map {
     position: relative;
     inset: auto;
     width: 100%;
-    max-width: 320px;
+    max-width: min(300px, max(232px, 31svh));
     justify-self: center;
   }
-  .journey-uk button { font-size: clamp(13px, 4cqi, 18px); }
-  .journey-uk [data-stop="cambridge"] { transform: translateY(-88%); }
-  .journey-uk [data-stop="cambridge"] i { top: 88%; }
-  .journey-uk [data-stop="london"] { transform: translateY(-12%); }
-  .journey-uk [data-stop="london"] i { top: 12%; }
+  .journey-uk label { font-size: clamp(13px, 4.25cqi, 17px); }
   .journey-stops {
     flex-direction: column;
     gap: .18rem;
@@ -232,8 +252,18 @@ html:not([data-theme="dark"]) .education-map {
   .journey-stops small { align-self: start; }
   .journey-record { padding-top: 1rem; }
 }
+@container education (min-width: 25rem) and (max-width: 640px) {
+  .journey { grid-template-columns: 55% 1fr; column-gap: 6%; }
+  .journey-stops { justify-self: center; }
+}
 @container education (max-width: 19rem) {
   .journey { column-gap: .55rem; }
   .journey-stops button { column-gap: .34em; }
   .journey-uk { border: none; }
+  .journey-uk label { font-size: 13px; }
+}
+@container education (max-width: 17rem) {
+  .journey { grid-template-columns: minmax(0,1fr); }
+  .journey-atlas { display: none !important; }
+  .journey-stops { justify-self: center; }
 }
