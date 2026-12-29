@@ -361,35 +361,3 @@
   indexedOnly.addEventListener('change', () => update(selected));
   authorOnly.addEventListener('change', () => update(selected));
 }());
-
-// One site-wide page view per document, never per filter, map or language change.
-(function () {
-  const views = document.querySelector('.console-views');
-  if (!views || location.hostname !== 'yiransmind.github.io' ||
-      navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
-
-  async function countView() {
-    try {
-      const response = await fetch('https://abacus.jsn.cam/hit/yiransmind.github.io/site-views-20261228', {
-        credentials: 'omit',
-        referrerPolicy: 'no-referrer',
-        cache: 'no-store',
-        redirect: 'error',
-        signal: AbortSignal.timeout(5000)
-      });
-      if (!response.ok) return;
-      const { value: count } = await response.json();
-      if (!Number.isSafeInteger(count) || count < 1) return;
-      views.querySelector('.console-view-count').textContent = count.toLocaleString('en-GB');
-      views.hidden = false;
-    } catch {
-      // Leave just the update date if the service is blocked or unavailable.
-    }
-  }
-
-  if (document.prerendering) {
-    document.addEventListener('prerenderingchange', countView, { once: true });
-  } else {
-    countView();
-  }
-}());

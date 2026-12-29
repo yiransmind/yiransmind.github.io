@@ -13,7 +13,7 @@
   const entries = Array.from(list.querySelectorAll('[data-campus]')).reverse();
   const initial = new URLSearchParams(location.search);
   let active = entries.find(e => e.dataset.campus === initial.get('campus'))
-    || entries.find(e => e.dataset.campus === 'harvard') || entries[0];
+    || entries.find(e => e.dataset.campus === 'cambridge') || entries[0];
   let chart;
   let loading = false;
   const inUK = entry => !['suzhou', 'harvard'].includes(entry.dataset.campus);
