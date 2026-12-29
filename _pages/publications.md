@@ -4,28 +4,6 @@ title: "Publications"
 permalink: /publications/
 ---
 
-<link rel="stylesheet" href="/assets/css/publication-map.css?v={{ site.time | date: '%s' }}">
-<script defer src="/assets/js/publication-map.js?v={{ site.time | date: '%s' }}"></script>
-
-<div class="publication-views" hidden>
-  <button type="button" data-zh="列表" aria-pressed="true">List</button>
-  <button type="button" data-zh="地图" aria-controls="publication-map" aria-pressed="false">Map</button>
-</div>
-
-<section class="publication-map" id="publication-map" hidden>
-  <p class="map-hint" data-zh="选择研究方向或点击连线，查看相关论文。">Select themes or a ribbon to find shared papers.</p>
-  <div class="map-plot">
-    <canvas aria-hidden="true"></canvas>
-    <div class="map-topics"></div>
-  </div>
-  <div class="map-pairs"></div>
-  <div class="map-results">
-    <h2 tabindex="-1" aria-live="polite" aria-atomic="true"></h2>
-    <button type="button" class="map-clear" data-zh="清除选择">Clear selection</button>
-  </div>
-  <p class="map-no-results" hidden data-zh="试试少选一个研究方向，或清除选择查看全部论文。">Try fewer themes, or clear the selection to see all papers.</p>
-</section>
-
 <div class="publication-note">
   <p data-zh="我的姓名以粗体标示，星号（*）表示通讯作者。">My name appears in bold. An asterisk (*) marks the corresponding author.</p>
   <p><span data-zh="大部分论文可免费下载。如未提供 PDF，可通过">Most papers are open access. If a PDF is unavailable, request a copy by </span><a href="mailto:yd392@cam.ac.uk" data-zh="邮件">email</a><span data-zh="或 "> or via </span><a href="https://www.researchgate.net/profile/Yiran-Du-4">ResearchGate</a><span data-zh=" 向我索取全文。">.</span></p>

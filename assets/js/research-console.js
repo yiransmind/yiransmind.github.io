@@ -243,13 +243,6 @@
     attributes: true, attributeFilter: ['lang']
   });
 
-  // Map selections temporarily replace, but do not change, the List filters.
-  let mapRows = null;
-  document.getElementById('publication-map')?.addEventListener('publicationmapchange', event => {
-    mapRows = event.detail;
-    applyFilters();
-  });
-
   function applyFilters() {
     const subjects = topic.value ? topic.value.split(',') : [];
     const type = studyTypeSelect.value;
@@ -260,10 +253,10 @@
     all.setAttribute('aria-pressed', String(!selected));
     groups.forEach(entry => {
       const { group, button, count, papers } = entry;
-      const inYear = mapRows !== null || !selected || selected === entry;
+      const inYear = !selected || selected === entry;
       let shown = 0;
       papers.forEach(({ row, indexed, firstOrCorresponding, topics, studyType }) => {
-        row.hidden = mapRows ? !mapRows.has(row) : !subjects.every(subject => topics.includes(subject)) ||
+        row.hidden = !subjects.every(subject => topics.includes(subject)) ||
           (type && studyType !== type) ||
           (indexedOnly.checked && !indexed) ||
           (authorOnly.checked && !firstOrCorresponding);
@@ -302,8 +295,7 @@
   let selected = bookmarked || chosen || null;
   indexedOnly.checked = params.get('index') === 'ssci-sci';
   authorOnly.checked = params.get('author') === 'first-or-corresponding';
-  // A map ribbon opens the list at the intersection of two existing topics.
-  // Add just that pair, keeping the ordinary topic menu uncluttered.
+  // Preserve shared two-topic links without cluttering the ordinary topic menu.
   const pair = (params.get('topic') || '').split(',');
   if (pair.length === 2 && pair[0] !== pair[1]) {
     const options = pair.map(key => Array.from(topic.options).find(o => key && o.value === key));
@@ -340,6 +332,8 @@
     if (authorOnly.checked) url.searchParams.set('author', 'first-or-corresponding');
     else url.searchParams.delete('author');
     url.searchParams.delete('q'); // Discard obsolete search terms from old links.
+    url.searchParams.delete('view');
+    url.searchParams.delete('themes');
     url.hash = '';
     history.replaceState(history.state, '', url);
     if (scrolled) scrollToResults();
