@@ -55,6 +55,7 @@ html:not([data-theme="dark"]) .education-map {
 .journey-atlas { position: relative; container-type: inline-size; }
 .journey-world, .journey-uk { position: relative; }
 .journey-world { aspect-ratio: 1112 / 392; }
+.journey-leader { display: none; }
 /* Feather the cropped edges of the geographic layer only, never the controls. */
 .journey-world canvas {
   mask-image: linear-gradient(to bottom, transparent, black 12%, black 81%, transparent),
@@ -213,6 +214,19 @@ html:not([data-theme="dark"]) .education-map {
   }
   .journey-atlas:not([hidden]) { display: contents; }
   .journey-world { grid-column: 1 / -1; }
+  .journey-world .journey-leader {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--callout);
+    stroke-dasharray: 3 3;
+    opacity: .7;
+  }
   .journey-world label { font-size: clamp(14px, 4.2cqi, 18px); }
   .journey-world [data-stop="suzhou"] {
     transform: translate(-100%, -50%);

@@ -6,6 +6,7 @@
   const map = document.getElementById('education-map');
   const atlas = map.querySelector('.journey-atlas');
   const world = map.querySelector('.journey-world');
+  const leader = world.querySelector('.journey-leader path');
   const uk = map.querySelector('.journey-uk');
   const stops = map.querySelector('.journey-stops');
   const record = map.querySelector('.journey-record');
@@ -63,6 +64,7 @@
   const anchor = document.createElement('i');
   anchor.className = 'journey-anchor fas fa-circle';
   world.append(anchor);
+  const harvardName = world.querySelector('[data-stop="harvard"] span');
   // Arrow keys follow the same chronological order on the two layouts.
   stops.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -136,7 +138,7 @@
         ctx.stroke(sheet[key]);
       }
 
-      // Keep the UK locator visible at every size. Only an overlaid inset needs leaders.
+      // The desktop inset sits on the map; the mobile one is in the row below.
       const box = uk.getBoundingClientRect();
       const base = canvas.getBoundingClientRect();
       const overlay = box.top < base.bottom - 1;
@@ -154,6 +156,12 @@
         ctx.moveTo(x + 38, y + 26);
         ctx.lineTo(left, top + box.height * .6 / scale);
         ctx.stroke();
+      } else {
+        // Extend beyond the canvas, clearing Cambridge, MA on the narrowest phones.
+        const startX = (x + 38) * base.width / sheet.width;
+        const startY = (y + 26) * base.height / sheet.height;
+        const clearX = Math.max(startX, harvardName.getBoundingClientRect().right - base.left + 5);
+        leader.setAttribute('d', `M${startX} ${startY} H${clearX} L${box.right - base.left} ${box.top - base.top}`);
       }
     }
   }
@@ -183,6 +191,8 @@
       const resize = new ResizeObserver(draw);
       resize.observe(world);
       resize.observe(uk);
+      resize.observe(stops);
+      resize.observe(harvardName);
       draw();
     } catch {
       // Keep all five stops and the degree details usable if the map cannot load.

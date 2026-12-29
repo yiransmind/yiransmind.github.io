@@ -15,7 +15,10 @@ permalink: /education/
 <section class="education-map" id="education-map" hidden>
   <div class="journey">
     <div class="journey-atlas" aria-hidden="true" data-map="/assets/education-map.json?v={{ site.time | date: '%s' }}">
-      <div class="journey-world"><canvas aria-hidden="true"></canvas></div>
+      <div class="journey-world">
+        <canvas aria-hidden="true"></canvas>
+        <svg class="journey-leader" aria-hidden="true"><path></path></svg>
+      </div>
       <div class="journey-uk"><canvas aria-hidden="true"></canvas></div>
     </div>
     <div class="journey-stops" role="radiogroup"></div>
