@@ -136,17 +136,18 @@
         ctx.stroke(sheet[key]);
       }
 
-      // Project the UK inset's callout onto the overview only when they overlap.
+      // Keep the UK locator visible at every size. Only an overlaid inset needs leaders.
       const box = uk.getBoundingClientRect();
       const base = canvas.getBoundingClientRect();
-      if (box.top < base.bottom - 1) {
-        const [x, y] = chart.ukPoint;
+      const overlay = box.top < base.bottom - 1;
+      const [x, y] = chart.ukPoint;
+      ctx.strokeStyle = colour('callout');
+      ctx.lineWidth = 1 / scale;
+      ctx.setLineDash(overlay ? [3, 4] : [2.5 / scale, 2 / scale]);
+      ctx.strokeRect(x - 34, y - 62, 72, 88);
+      if (overlay) {
         const left = (box.left - base.left) * sheet.width / base.width;
         const top = (box.top - base.top) * sheet.height / base.height;
-        ctx.strokeStyle = colour('callout');
-        ctx.lineWidth = 1 / scale;
-        ctx.setLineDash([3, 4]);
-        ctx.strokeRect(x - 34, y - 62, 72, 88);
         ctx.beginPath();
         ctx.moveTo(x + 38, y - 34);
         ctx.lineTo(left, top);

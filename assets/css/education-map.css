@@ -257,10 +257,11 @@ html:not([data-theme="dark"]) .education-map {
   .journey-stops { justify-self: center; }
 }
 @container education (max-width: 19rem) {
-  .journey { column-gap: .55rem; }
+  .journey { column-gap: .4rem; }
   .journey-stops button { column-gap: .34em; }
-  .journey-uk { border: none; }
   .journey-uk label { font-size: 13px; }
+  .journey-uk [data-stop="liverpool"] { padding-right: .44em; }
+  .journey-uk [data-stop="cambridge"] { padding-left: .44em; }
 }
 @container education (max-width: 17rem) {
   .journey { grid-template-columns: minmax(0,1fr); }
